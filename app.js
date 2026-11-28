@@ -1823,32 +1823,71 @@ function renderTouchTeamSetup(session) {
     const pickEl = $('#touch-pick-student');
     if (!pickEl) return;
     touchState.teamA = []; touchState.teamB = [];
+    // Mặc định 1 bộ câu hỏi chung
+    touchState.duelQSetB = null;
 
     pickEl.innerHTML = `
         <div class="touch-pick-header">
             <button class="touch-back-btn" id="touch-back-mode2">← Chế độ</button>
-            <h2 class="touch-pick-title">⚔️ Chia 2 đội</h2>
+            <h2 class="touch-pick-title">⚔️ Chia 2 đội đối kháng</h2>
         </div>
-        <p class="touch-select-hint">Kéo học sinh vào Đội A hoặc Đội B:</p>
-        <div class="team-setup-grid">
+
+        <div class="team-setup-wrap">
+            <!-- Cột Đội A -->
             <div class="team-col">
                 <div class="team-header team-a-hdr">🔴 Đội A</div>
                 <div id="team-a-list" class="team-member-list"></div>
             </div>
-            <div class="team-students-pool">
-                <div class="team-pool-title">Học sinh</div>
-                <div id="team-pool" class="touch-student-grid team-pool-grid"></div>
+
+            <!-- Cột giữa: pool học sinh + config -->
+            <div class="team-center-col">
+                <div class="team-pool-title">📌 Chọn học sinh → vào đội</div>
+                <div id="team-pool" class="team-pool-grid"></div>
+                <div class="duel-qset-option">
+                    <div class="duel-qset-label">📋 Bộ câu hỏi</div>
+                    <label class="toggle-switch" title="Bật để 2 đội dùng bộ câu hỏi riêng">
+                        <input type="checkbox" id="duel-two-qsets">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span id="duel-qset-label2" style="font-size:.8rem;color:var(--text-muted)">1 bộ chung</span>
+                </div>
+                <div id="duel-qset-b-wrap" class="hidden" style="margin-top:.4rem">
+                    <label style="font-size:.8rem;font-weight:600">Bộ câu hỏi Đội B:</label>
+                    <select id="duel-qset-b-select" class="config-select" style="width:100%;margin-top:.3rem"></select>
+                </div>
             </div>
+
+            <!-- Cột Đội B -->
             <div class="team-col">
                 <div class="team-header team-b-hdr">🔵 Đội B</div>
                 <div id="team-b-list" class="team-member-list"></div>
             </div>
         </div>
-        <button class="btn btn-gold" id="touch-start-teams" style="margin-top:1rem">
-            ▶ Bắt đầu đối kháng
-        </button>`;
+
+        <div style="display:flex;justify-content:center;gap:1rem;margin-top:1rem">
+            <button class="btn btn-secondary" id="touch-auto-split">🔀 Tự chia đều</button>
+            <button class="btn btn-gold" id="touch-start-teams">▶ Bắt đầu đối kháng</button>
+        </div>`;
 
     pickEl.querySelector('#touch-back-mode2')?.addEventListener('click', () => renderTouchModeSelect(session));
+
+    // Toggle 2 bộ câu hỏi
+    const twoQsetsChk = pickEl.querySelector('#duel-two-qsets');
+    const qsetBWrap   = pickEl.querySelector('#duel-qset-b-wrap');
+    const qsetLabel   = pickEl.querySelector('#duel-qset-label2');
+    const qsetBSel    = pickEl.querySelector('#duel-qset-b-select');
+    // Điền danh sách bộ câu hỏi
+    const allQsets = DataStore.getQuestionSets();
+    if (qsetBSel) {
+        qsetBSel.innerHTML = allQsets.map(q => `<option value="${q.id}">${esc(q.name)} (${q.questions.length} câu)</option>`).join('');
+    }
+    twoQsetsChk?.addEventListener('change', () => {
+        const on = twoQsetsChk.checked;
+        qsetBWrap?.classList.toggle('hidden', !on);
+        if (qsetLabel) qsetLabel.textContent = on ? '2 bộ riêng' : '1 bộ chung';
+        touchState.duelQSetB = on ? (qsetBSel?.value || null) : null;
+    });
+    qsetBSel?.addEventListener('change', () => { touchState.duelQSetB = qsetBSel.value; });
 
     const renderTeamUI = () => {
         const pool  = pickEl.querySelector('#team-pool');
@@ -1856,15 +1895,34 @@ function renderTouchTeamSetup(session) {
         const listB = pickEl.querySelector('#team-b-list');
         const inA = new Set(touchState.teamA), inB = new Set(touchState.teamB);
 
+        // Pool: học sinh chưa vào đội → hiện 2 nút A/B
         pool.innerHTML = session.students.map(st => {
-            const taken = inA.has(st.id) || inB.has(st.id);
-            return `<button class="touch-student-btn${taken?' in-team':''}" data-id="${st.id}">${esc(st.name)}</button>`;
+            const side = inA.has(st.id) ? 'A' : inB.has(st.id) ? 'B' : null;
+            return `<div class="team-pool-student">
+                <span class="team-pool-name${side ? ' assigned-'+side : ''}">${esc(st.name)}</span>
+                ${!side ? `
+                    <button class="team-assign-btn btn-a" data-id="${st.id}" data-to="A" title="Vào Đội A">🔴</button>
+                    <button class="team-assign-btn btn-b" data-id="${st.id}" data-to="B" title="Vào Đội B">🔵</button>
+                ` : `<button class="team-remove-assign" data-id="${st.id}" title="Bỏ">✕</button>`}
+            </div>`;
         }).join('');
-        pool.querySelectorAll('.touch-student-btn:not(.in-team)').forEach(btn => {
+
+        pool.querySelectorAll('.team-assign-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const id = btn.dataset.id;
-                if (touchState.teamA.length <= touchState.teamB.length) touchState.teamA.push(id);
+                // Xóa khỏi đội cũ nếu có
+                touchState.teamA = touchState.teamA.filter(x=>x!==id);
+                touchState.teamB = touchState.teamB.filter(x=>x!==id);
+                if (btn.dataset.to==='A') touchState.teamA.push(id);
                 else touchState.teamB.push(id);
+                renderTeamUI();
+            });
+        });
+        pool.querySelectorAll('.team-remove-assign').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.dataset.id;
+                touchState.teamA = touchState.teamA.filter(x=>x!==id);
+                touchState.teamB = touchState.teamB.filter(x=>x!==id);
                 renderTeamUI();
             });
         });
@@ -1888,10 +1946,25 @@ function renderTouchTeamSetup(session) {
     };
     renderTeamUI();
 
+    // Tự chia đều ngẫu nhiên
+    pickEl.querySelector('#touch-auto-split')?.addEventListener('click', () => {
+        const shuffled = [...session.students].sort(() => Math.random() - 0.5);
+        touchState.teamA = shuffled.slice(0, Math.ceil(shuffled.length/2)).map(s=>s.id);
+        touchState.teamB = shuffled.slice(Math.ceil(shuffled.length/2)).map(s=>s.id);
+        renderTeamUI();
+    });
+
     pickEl.querySelector('#touch-start-teams')?.addEventListener('click', () => {
         if (!touchState.teamA.length && !touchState.teamB.length) { showToast('Thêm học sinh vào ít nhất 1 đội'); return; }
         touchState.scoreA = 0; touchState.scoreB = 0; touchState.scores = {};
         session.currentQuestionIndex = 0; session.answers = [];
+        // Nếu có 2 bộ câu hỏi riêng, tải questions cho đội B
+        if (touchState.duelQSetB) {
+            const qsB = DataStore.getQuestionSet(touchState.duelQSetB);
+            touchState.questionsB = qsB?.questions ? [...qsB.questions] : null;
+        } else {
+            touchState.questionsB = null;
+        }
         session.status = SESSION_STATUS.QUESTION_ACTIVE;
         startTouchDuel(session);
     });
@@ -2070,6 +2143,10 @@ function startTouchDuel(session) {
 
 function renderTouchDuel(session) {
     const q = getCurrentQuestion(session); if (!q) return;
+    // Lấy câu hỏi đội B (nếu có bộ riêng)
+    const qB = touchState.questionsB
+        ? (touchState.questionsB[session.currentQuestionIndex] || touchState.questionsB[0])
+        : q;
     const qIdx = session.currentQuestionIndex, qTotal = session.questions.length;
     Object.assign(touchState, { answerA: null, answerB: null, lockedA: false, lockedB: false });
 
@@ -2092,7 +2169,9 @@ function renderTouchDuel(session) {
         ${q.questionImage ? `<img src="${q.questionImage}" class="duel-q-img" alt="">` : ''}
     </div>`;
 
-    const teamPanel = (team, label, color, answerKeys) => `
+    const teamPanel = (team, label) => {
+        const qCurr = team === 'b' && touchState.questionsB ? qB : q;
+        return `
         <div class="duel-team-panel duel-${team}" id="duel-panel-${team}">
             <div class="duel-team-header duel-${team}-hdr">
                 <span class="duel-team-name">${label}</span>
@@ -2100,19 +2179,27 @@ function renderTouchDuel(session) {
             </div>
             <div class="duel-answers" id="duel-answers-${team}">
                 ${['A','B','C','D'].map(letter => {
-                    const ans = q.answers?.find(a => a.id === letter) || { text: letter };
+                    const ans = qCurr.answers?.find(a => a.id === letter) || { text: letter };
                     return `<button class="duel-ans-btn duel-ans-${letter}" data-letter="${letter}" data-team="${team}">
                         <span class="duel-ans-badge">${letter}</span>
-                        <span>${renderAnswerText(ans.text)}</span>
+                        <span class="duel-ans-label">${renderAnswerText(ans.text)}</span>
                     </button>`;
                 }).join('')}
             </div>
-            <div class="duel-status" id="duel-status-${team}">Chọn đáp án</div>
+            <div class="duel-status" id="duel-status-${team}">Chạm để chọn đáp án</div>
         </div>`;
+    };
+
+    const qBHtml = touchState.questionsB ? `
+        <div class="duel-question-wrap duel-question-b">
+            <div class="duel-q-num">Đội B — Câu ${qIdx+1}</div>
+            <div class="duel-q-text">${renderAnswerText(qB.question)}</div>
+            ${qB.questionImage ? `<img src="${qB.questionImage}" class="duel-q-img" alt="">` : ''}
+        </div>` : '';
 
     duelEl.innerHTML = `
         <div class="duel-score-banner">
-            <div class="duel-score-team team-a-score">🔴 Đội A: <strong id="duel-top-a">${touchState.scoreA}</strong></div>
+            <div class="duel-score-team team-a-score">🔴 Đội A <strong id="duel-top-a">${touchState.scoreA}</strong></div>
             <div class="duel-timer-wrap">
                 <svg class="go-countdown-ring" viewBox="0 0 44 44">
                     <circle cx="22" cy="22" r="18" class="go-ring-bg"/>
@@ -2120,12 +2207,22 @@ function renderTouchDuel(session) {
                 </svg>
                 <span id="duel-countdown" class="go-countdown-num">${session.gameSettings?.timePerQuestion||15}</span>
             </div>
-            <div class="duel-score-team team-b-score">🔵 Đội B: <strong id="duel-top-b">${touchState.scoreB}</strong></div>
+            <div class="duel-score-team team-b-score"><strong id="duel-top-b">${touchState.scoreB}</strong> Đội B 🔵</div>
         </div>
-        ${qHtml}
-        <div class="duel-panels">
-            ${teamPanel('a','🔴 Đội A','red',['A','B','C','D'])}
-            ${teamPanel('b','🔵 Đội B','blue',['A','B','C','D'])}
+        <div class="duel-main">
+            ${teamPanel('a','🔴 Đội A')}
+            <div class="duel-center">
+                <div class="duel-question-wrap">
+                    <div class="duel-q-num">Câu ${qIdx+1} / ${qTotal}</div>
+                    <div class="duel-q-text">${renderAnswerText(q.question)}</div>
+                    ${q.questionImage ? `<img src="${q.questionImage}" class="duel-q-img" alt="">` : ''}
+                </div>
+                ${touchState.questionsB ? `<div class="duel-sep-label">▲ Đội A &nbsp;|&nbsp; Đội B ▼</div>
+                <div class="duel-question-wrap duel-question-b">
+                    <div class="duel-q-text">${renderAnswerText(qB.question)}</div>
+                </div>` : ''}
+            </div>
+            ${teamPanel('b','🔵 Đội B')}
         </div>`;
 
     // Bind click cho cả 2 panel
@@ -2155,7 +2252,6 @@ function onDuelAnswer(team, letter, session) {
     if (statusEl) statusEl.textContent = `✅ Đã chọn: ${letter}`;
 
     playSound('scan');
-
     // Nếu cả 2 đã chọn → kết thúc sớm
     if (touchState.lockedA && touchState.lockedB) {
         clearInterval(appState.touchTimerInterval);
@@ -2187,9 +2283,14 @@ function startDuelTimer(session) {
 function showDuelResult(session) {
     clearInterval(appState.touchTimerInterval);
     const q = getCurrentQuestion(session); if (!q) return;
-    const correct = q.correctAnswer;
-    const aCorrect = touchState.answerA === correct;
-    const bCorrect = touchState.answerB === correct;
+    // Nếu đội B có bộ câu hỏi riêng, lấy đáp án đúng riêng
+    const qB = touchState.questionsB
+        ? (touchState.questionsB[session.currentQuestionIndex] || touchState.questionsB[0])
+        : q;
+    const correctA = q.correctAnswer;
+    const correctB = qB.correctAnswer;
+    const aCorrect = touchState.answerA === correctA;
+    const bCorrect = touchState.answerB === correctB;
 
     if (aCorrect) touchState.scoreA++;
     if (bCorrect) touchState.scoreB++;
@@ -2200,17 +2301,17 @@ function showDuelResult(session) {
 
     // Flash kết quả lên từng panel
     ['a','b'].forEach(team => {
-        const ans = touchState['answer' + team.toUpperCase()];
+        const ans     = touchState['answer' + team.toUpperCase()];
+        const correct = team === 'b' && touchState.questionsB ? correctB : correctA;
         const isCorrect = ans === correct;
-        const panel = document.getElementById('duel-panel-' + team);
+        const panel   = document.getElementById('duel-panel-' + team);
         const statusEl = document.getElementById('duel-status-' + team);
         if (panel) panel.classList.add(isCorrect ? 'duel-correct' : (ans ? 'duel-wrong' : 'duel-timeout'));
         if (statusEl) {
-            if (!ans)      statusEl.textContent = `⏰ Hết giờ! Đúng là: ${correct}`;
+            if (!ans)           statusEl.textContent = `⏰ Hết giờ! Đúng là: ${correct}`;
             else if (isCorrect) { statusEl.textContent = '✅ CHÍNH XÁC! +1 điểm'; statusEl.style.color = '#5ef0a0'; }
             else                { statusEl.textContent = `❌ Sai! Đúng là: ${correct}`; statusEl.style.color = '#ff8080'; }
         }
-        // Reveal đáp án đúng
         document.querySelectorAll(`#duel-answers-${team} .duel-ans-${correct}`)?.forEach(b => b.classList.add('duel-reveal-correct'));
     });
 
@@ -3068,6 +3169,23 @@ function bindEvents() {
     $('#btn-analyze-session')?.addEventListener('click', () => renderAnalytics(appState.analyticsSession));
     $('#btn-back-home')?.addEventListener('click', () => { BgMusic.pause(); navigateAdmin('dashboard'); });
     $('#btn-analytics-back')?.addEventListener('click', () => renderRanking(appState.analyticsSession));
+
+    // Nhạc nền Dashboard (tổng thể)
+    $('#dash-bg-music')?.addEventListener('change', e => {
+        const file = e.target.files[0]; if (!file) return;
+        BgMusic.load(file);
+        BgMusic.play();
+        const toggle = $('#dash-music-toggle'), vol = $('#dash-music-vol');
+        toggle?.classList.remove('hidden'); vol?.classList.remove('hidden');
+        toggle.textContent = '⏸';
+        showToast('🎵 Nhạc nền: ' + file.name); e.target.value = '';
+    });
+    $('#dash-music-toggle')?.addEventListener('click', () => {
+        const playing = BgMusic.toggle();
+        const toggle = $('#dash-music-toggle');
+        if (toggle) toggle.textContent = playing ? '⏸' : '▶';
+    });
+    $('#dash-music-vol')?.addEventListener('input', e => BgMusic.setVol(parseFloat(e.target.value)));
 
     // Nhạc nền ranking
     $('#file-bg-music')?.addEventListener('change', e => {

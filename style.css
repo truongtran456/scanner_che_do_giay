@@ -933,3 +933,57 @@ body { font-family: var(--font); color: var(--text-dark); background: var(--bg-a
 /* Answer animation */
 @keyframes ansChosenPulse { 0%{transform:scale(1)} 40%{transform:scale(1.06)} 100%{transform:scale(1)} }
 .touch-ans-btn.touch-selected { animation:ansChosenPulse .3s ease; box-shadow:0 0 0 3px #fff, 0 0 24px rgba(255,255,255,.35); }
+
+/* ===== DASH MUSIC ===== */
+.dash-hero { flex-wrap: wrap; }
+.dash-music-ctrl { display:flex; align-items:center; gap:.5rem; flex-shrink:0; }
+.dash-music-btn { display:flex; align-items:center; gap:.3rem; background:rgba(245,166,35,.15); border:1px solid rgba(245,166,35,.4); color:#92400e; padding:.4rem .8rem; border-radius:10px; font-weight:700; font-size:.82rem; cursor:pointer; font-family:var(--font); }
+.dash-music-btn:hover { background:rgba(245,166,35,.25); }
+.dash-music-toggle { background:rgba(245,166,35,.2); border:1px solid rgba(245,166,35,.4); color:#92400e; width:30px; height:30px; border-radius:50%; font-size:.85rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.dash-vol-slider { width:70px; accent-color:var(--gold); }
+
+/* ===== TEAM SETUP mới ===== */
+.team-setup-wrap { display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:.7rem; width:100%; align-items:start; }
+@media(max-width:640px){ .team-setup-wrap { grid-template-columns:1fr; } }
+.team-center-col { background:rgba(255,255,255,.04); border-radius:12px; padding:.7rem; }
+.team-col { background:rgba(255,255,255,.05); border-radius:12px; padding:.7rem; }
+
+/* Pool học sinh mới */
+.team-pool-grid { display:flex; flex-direction:column; gap:.35rem; }
+.team-pool-student { display:flex; align-items:center; gap:.4rem; padding:.3rem .5rem; background:rgba(255,255,255,.06); border-radius:8px; }
+.team-pool-name { flex:1; font-size:.85rem; color:#fff; }
+.team-pool-name.assigned-A { color:#ff9090; font-weight:600; }
+.team-pool-name.assigned-B { color:#90c8ff; font-weight:600; }
+.team-assign-btn { width:26px; height:26px; border:none; border-radius:50%; cursor:pointer; font-size:.85rem; display:flex; align-items:center; justify-content:center; transition:transform .1s; flex-shrink:0; }
+.team-assign-btn.btn-a { background:rgba(232,64,64,.3); }
+.team-assign-btn.btn-a:hover { background:rgba(232,64,64,.7); transform:scale(1.15); }
+.team-assign-btn.btn-b { background:rgba(37,99,235,.3); }
+.team-assign-btn.btn-b:hover { background:rgba(37,99,235,.7); transform:scale(1.15); }
+.team-remove-assign { width:22px; height:22px; border:none; background:rgba(255,255,255,.1); border-radius:50%; cursor:pointer; font-size:.7rem; color:rgba(255,255,255,.5); flex-shrink:0; }
+.duel-qset-option { display:flex; align-items:center; gap:.6rem; margin-top:.6rem; padding-top:.6rem; border-top:1px solid rgba(255,255,255,.08); }
+.duel-qset-label { font-size:.82rem; font-weight:700; color:rgba(255,255,255,.65); }
+
+/* ===== DUEL MAIN layout (câu hỏi giữa, 2 đội hai bên) ===== */
+.touch-duel-area { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+.duel-main { flex:1; display:grid; grid-template-columns:1fr minmax(220px,1.2fr) 1fr; min-height:0; }
+@media(max-width:640px){ .duel-main { grid-template-columns:1fr; } }
+.duel-center { display:flex; flex-direction:column; justify-content:center; padding:.6rem; border-left:1px solid rgba(255,255,255,.06); border-right:1px solid rgba(255,255,255,.06); overflow-y:auto; }
+.duel-sep-label { text-align:center; font-size:.72rem; color:rgba(255,255,255,.35); padding:.3rem 0; }
+.duel-question-b { margin-top:.4rem; border-top:1px dashed rgba(255,255,255,.1); padding-top:.4rem; }
+.duel-q-text { font-size:clamp(.82rem,1.8vw,1.1rem); color:#fff; font-weight:600; line-height:1.5; }
+.duel-team-panel { display:flex; flex-direction:column; padding:.5rem .6rem; gap:.4rem; }
+.duel-answers { display:grid; grid-template-columns:1fr 1fr; gap:.35rem; flex:1; }
+.duel-ans-btn { display:flex; align-items:center; gap:.3rem; padding:.5rem .6rem; border-radius:9px; border:none; color:#fff; cursor:pointer; font-family:var(--font); font-size:clamp(.72rem,1.5vw,.85rem); font-weight:600; transition:transform .1s; min-height:46px; }
+.duel-ans-label { flex:1; text-align:left; }
+.duel-score-banner { display:flex; align-items:center; justify-content:space-between; padding:.4rem .8rem; background:rgba(0,0,0,.45); border-bottom:1px solid rgba(255,255,255,.08); flex-shrink:0; }
+
+/* Touch mode centering */
+#view-game-touch .touch-pick-student,
+#view-game-touch .touch-game-area,
+#view-game-touch .touch-result-area {
+    justify-content: center;
+    align-items: center;
+}
+.touch-pick-title { text-align:center; }
+.touch-mode-grid { justify-items:center; }
+.touch-mode-btn { text-align:center; }

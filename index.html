@@ -63,9 +63,18 @@
                 <!-- Tiêu đề -->
                 <div class="dash-hero">
                     <div class="dash-hero-icon">🔔</div>
-                    <div>
+                    <div style="flex:1">
                         <h1 class="dash-hero-title">Mở sàn thi Rung chuông vàng</h1>
                         <p class="dash-hero-sub">Chọn bộ câu hỏi → chọn lớp → chọn chế độ → bắt đầu</p>
+                    </div>
+                    <!-- Upload nhạc nền tổng thể -->
+                    <div class="dash-music-ctrl">
+                        <label class="dash-music-btn" title="Upload nhạc nền cho toàn game">
+                            🎵 Nhạc nền
+                            <input type="file" id="dash-bg-music" accept="audio/*" class="hidden">
+                        </label>
+                        <button class="dash-music-toggle hidden" id="dash-music-toggle">▶</button>
+                        <input type="range" id="dash-music-vol" min="0" max="1" step="0.05" value="0.35" class="dash-vol-slider hidden" title="Âm lượng">
                     </div>
                 </div>
 
