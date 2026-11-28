@@ -3,287 +3,623 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Thẻ Xoay — Quét thẻ học sinh</title>
+    <title>Rung Chuông Vàng</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=4">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 </head>
 <body>
-    <div id="app">
-        <!-- SPLASH -->
-        <section id="view-splash" class="view view-full active">
-            <div class="splash-decor" aria-hidden="true">
-                <span class="splash-bubble b1"></span>
-                <span class="splash-bubble b2"></span>
-                <span class="splash-bubble b3"></span>
-                <span class="splash-bubble b4"></span>
-                <span class="splash-bubble b5"></span>
+<div id="app">
+
+<!-- ========== SPLASH ========== -->
+<section id="view-splash" class="view view-full active">
+    <div class="splash-bg"></div>
+    <div class="splash-lanterns" aria-hidden="true">
+        <span class="lantern l1">🏮</span><span class="lantern l2">🏮</span>
+        <span class="lantern l3">🏮</span><span class="lantern l4">🏮</span>
+    </div>
+    <div class="splash-content">
+        <div class="splash-bell">🔔</div>
+        <h1 class="splash-title">RUNG CHUÔNG VÀNG</h1>
+        <p class="splash-sub">Rung chuông · Trả lời · Giành chiến thắng!</p>
+        <button class="btn btn-gold btn-xl btn-glow" id="btn-enter-app">🚀 Vào ngay</button>
+    </div>
+</section>
+
+<!-- ========== ADMIN SHELL ========== -->
+<div id="admin-shell" class="admin-shell hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="sidebar-bell">🔔</span>
+            <div>
+                <strong>Rung Chuông Vàng</strong>
+                <span class="sidebar-version">v3.0</span>
             </div>
-            <div class="splash-content">
-                <div class="splash-logo-ring">
-                    <div class="splash-logo">🎯</div>
-                </div>
-                <h1>Thẻ Xoay</h1>
-                <p class="splash-sub">Xoay thẻ · Giơ lên · Trả lời vui!</p>
-                <button class="btn btn-primary btn-xl btn-glow" id="btn-enter-app">🚀 Bắt đầu chơi</button>
-            </div>
-        </section>
-
-        <!-- ADMIN SHELL (sidebar + content) -->
-        <div id="admin-shell" class="admin-shell hidden">
-            <aside class="sidebar">
-                <div class="sidebar-brand">
-                    <strong>Thẻ Xoay</strong>
-                    <span>(Xoay &amp; giơ thẻ)</span>
-                </div>
-                <nav class="sidebar-nav">
-                    <button class="sidebar-item active" data-nav="classes">🏠 Lớp học</button>
-                    <button class="sidebar-item" data-nav="question-sets">📋 Bộ câu hỏi</button>
-                    <button class="sidebar-item" data-nav="history">📊 Lịch sử quét</button>
-                    <button class="sidebar-item" data-nav="statistics">📈 Thống kê</button>
-                    <button class="sidebar-item" data-nav="print-cards">🖨 In bộ thẻ</button>
-                </nav>
-            </aside>
-
-            <main class="main-content">
-                <!-- QUẢN LÝ LỚP -->
-                <section id="view-classes" class="view admin-view active">
-                    <header class="admin-header">
-                        <h2>🏫 Quản lý lớp</h2>
-                        <button class="btn btn-primary" id="btn-add-class">+ Tạo lớp mới</button>
-                    </header>
-                    <div id="class-list" class="class-grid"></div>
-                </section>
-
-                <!-- TẠO/SỬA LỚP -->
-                <section id="view-class-form" class="view admin-view">
-                    <header class="admin-header">
-                        <button class="btn-text back-btn" data-nav="classes">← Quay lại</button>
-                        <h2 id="class-form-title">🏫 Tạo lớp mới</h2>
-                    </header>
-                    <form id="class-form" class="form-card">
-                        <label class="field-label">Tên lớp</label>
-                        <input type="text" id="class-name" class="field-input" placeholder="Lớp 6B" required>
-                        <label class="field-label">Danh sách học sinh <small>(mỗi dòng 1 tên · hoặc tải file)</small></label>
-                        <div class="import-students-bar">
-                            <button type="button" class="btn btn-secondary btn-sm" id="btn-import-students">📥 Tải Excel / CSV / TXT</button>
-                            <span class="import-hint">Cột đầu tiên là tên · hỗ trợ .xlsx .csv .txt</span>
-                            <input type="file" id="file-import-students" accept=".xlsx,.xls,.csv,.txt" class="hidden">
-                        </div>
-                        <div class="student-editor">
-                            <div id="card-labels-col" class="card-labels-col"></div>
-                            <textarea id="class-students" class="student-names-input" rows="14" placeholder="Nguyễn Minh Khang"></textarea>
-                        </div>
-                        <p class="form-note">Khi thay đổi danh sách, số thẻ của các học sinh sẽ thay đổi — nhớ kiểm tra lại.</p>
-                        <div class="form-actions">
-                            <button type="button" class="btn btn-text" data-nav="classes">HỦY</button>
-                            <button type="submit" class="btn btn-primary" id="btn-save-class">TẠO LỚP</button>
-                        </div>
-                    </form>
-                </section>
-
-                <!-- IN THẺ -->
-                <section id="view-print-cards" class="view admin-view">
-                    <header class="admin-header">
-                        <h2>🖨 Bộ thẻ học sinh</h2>
-                        <div class="header-actions">
-                            <select id="print-class-select" class="field-input field-input-sm"></select>
-                        </div>
-                    </header>
-                    <p id="print-class-name" class="subtitle"></p>
-                    <p class="print-cards-note">Mỗi học sinh = <strong>1 thẻ</strong> (A trên · B phải · C dưới · D trái). Học sinh <strong>xoay thẻ sao cho chữ đáp án chọn nằm ở trên cùng</strong> rồi giơ lên — máy quét đọc đáp án theo chữ ở trên.</p>
-                    <div id="cards-loading" class="cards-loading hidden">
-                        <span class="spinner"></span> Đang tạo bộ thẻ...
-                    </div>
-                    <div id="cards-preview" class="cards-grid cards-preview-grid"></div>
-                </section>
-
-                <!-- BỘ CÂU HỎI -->
-                <section id="view-question-sets" class="view admin-view">
-                    <header class="admin-header">
-                        <h2>📋 Bộ câu hỏi</h2>
-                        <button class="btn btn-primary" id="btn-add-qset">+ Tạo bộ mới</button>
-                    </header>
-                    <div id="qset-list" class="class-grid"></div>
-                </section>
-
-                <!-- TẠO/SỬA BỘ CÂU HỎI -->
-                <section id="view-qset-form" class="view admin-view">
-                    <header class="admin-header">
-                        <button class="btn-text back-btn" data-nav="question-sets">← Quay lại</button>
-                        <h2 id="qset-form-title">Bộ câu hỏi</h2>
-                        <div class="header-actions">
-                            <button class="btn btn-secondary btn-sm" id="btn-quick-import">⚡ Nhập nhanh</button>
-                            <button class="btn btn-secondary btn-sm" id="btn-import-json">Nhập JSON</button>
-                            <button class="btn btn-secondary btn-sm" id="btn-export-json">Xuất JSON</button>
-                        </div>
-                    </header>
-                    <form id="qset-meta-form" class="form-inline">
-                        <input type="text" id="qset-name" class="field-input" placeholder="Tên bộ câu hỏi" required>
-                        <button type="submit" class="btn btn-primary btn-sm">Lưu tên</button>
-                    </form>
-                    <div id="question-list" class="question-list"></div>
-                    <button class="btn btn-primary btn-block" id="btn-add-question">+ Thêm câu hỏi</button>
-                </section>
-
-                <!-- BẮT ĐẦU PHIÊN -->
-                <section id="view-session-start" class="view admin-view">
-                    <div class="session-start-card">
-                        <div class="session-icon">🎯</div>
-                        <h2>Bắt đầu ôn tập</h2>
-                        <p>Lớp: <strong id="ss-class"></strong></p>
-                        <p><span id="ss-students"></span> học sinh · <span id="ss-questions"></span> câu</p>
-                        <p>Bộ: <strong id="ss-qset"></strong></p>
-                        <button class="btn btn-primary btn-xl" id="btn-start-session">Bắt đầu phiên</button>
-                    </div>
-                </section>
-
-                <!-- LỊCH SỬ -->
-                <section id="view-history" class="view admin-view">
-                    <header class="admin-header"><h2>📊 Lịch sử quét</h2></header>
-                    <div id="history-list" class="class-grid"></div>
-                </section>
-
-                <!-- THỐNG KÊ -->
-                <section id="view-statistics" class="view admin-view">
-                    <header class="admin-header"><h2>📈 Thống kê tổng hợp</h2></header>
-                    <div id="stats-content"></div>
-                </section>
-
-                <!-- PHÂN TÍCH -->
-                <section id="view-analytics" class="view admin-view">
-                    <header class="admin-header">
-                        <button class="btn-text" id="btn-analytics-back">← Quay lại</button>
-                        <h2>📊 Phân tích</h2>
-                    </header>
-                    <div class="analytics-tabs">
-                        <button class="tab-btn active" data-tab="students">Học sinh</button>
-                        <button class="tab-btn" data-tab="questions">Câu hỏi</button>
-                    </div>
-                    <div id="analytics-students" class="analytics-panel"></div>
-                    <div id="analytics-questions" class="analytics-panel hidden"></div>
-                </section>
-            </main>
         </div>
+        <nav class="sidebar-nav">
+            <button class="sidebar-item active" data-nav="dashboard">🏠 Trang chủ</button>
+            <button class="sidebar-item" data-nav="classes">👥 Lớp học</button>
+            <button class="sidebar-item" data-nav="question-sets">📋 Câu hỏi</button>
+            <button class="sidebar-item" data-nav="history">📊 Lịch sử</button>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="sidebar-item-sm" data-nav="statistics">📈 Thống kê</button>
+            <button class="sidebar-item-sm" data-nav="print-cards">🖨 In thẻ</button>
+        </div>
+    </aside>
 
-        <!-- KẾT NỐI -->
-        <section id="view-connect" class="view view-full view-connect-dark">
-            <div class="connect-wrap">
-                <header class="connect-header">
-                    <h1>Thẻ Xoay</h1>
-                    <p id="connect-meta" class="connect-meta"></p>
-                </header>
-                <div class="connect-grid">
-                    <div class="connect-left">
-                        <div id="connect-qr" class="qr-box">
-                            <p id="connect-qr-placeholder" class="qr-placeholder hidden">Đang tạo mã QR...</p>
-                        </div>
-                        <div id="display-session-id" class="session-code-badge"></div>
+    <main class="main-content">
+
+        <!-- ===== DASHBOARD (TRUNG TÂM) ===== -->
+        <section id="view-dashboard" class="view admin-view active">
+
+            <!-- WIZARD: 3 bước -->
+            <div class="dashboard-wrap">
+
+                <!-- Tiêu đề -->
+                <div class="dash-hero">
+                    <div class="dash-hero-icon">🔔</div>
+                    <div>
+                        <h1 class="dash-hero-title">Mở sàn thi Rung chuông vàng</h1>
+                        <p class="dash-hero-sub">Chọn bộ câu hỏi → chọn lớp → chọn chế độ → bắt đầu</p>
                     </div>
-                    <div class="connect-right">
-                        <h2>Quét mã QR bằng điện thoại</h2>
-                        <p class="connect-hint">Cho phép truy cập camera trên điện thoại</p>
-                        <label class="connect-link-label">Link quét:</label>
-                        <div class="link-copy-row">
-                            <input type="text" id="connect-link" class="link-input" readonly>
-                            <button class="btn btn-copy" id="btn-copy-link">📋 CHÉP</button>
+                </div>
+
+                <!-- BƯỚC 1: Chọn bộ câu hỏi -->
+                <div class="wizard-step" id="wizard-step-1">
+                    <div class="wizard-step-header">
+                        <span class="wizard-num">1</span>
+                        <h2 class="wizard-title">Chọn bộ câu hỏi</h2>
+                        <button class="btn btn-secondary btn-sm" id="btn-add-qset-dash">+ Tạo mới</button>
+                    </div>
+                    <div id="dash-qset-list" class="dash-qset-list"></div>
+                </div>
+
+                <!-- BƯỚC 2: Chọn lớp -->
+                <div class="wizard-step wizard-step-locked" id="wizard-step-2">
+                    <div class="wizard-step-header">
+                        <span class="wizard-num">2</span>
+                        <h2 class="wizard-title">Chọn lớp tham gia</h2>
+                        <button class="btn btn-secondary btn-sm" id="btn-add-class-dash">+ Tạo lớp</button>
+                    </div>
+                    <div id="dash-class-list" class="dash-class-list"></div>
+                </div>
+
+                <!-- BƯỚC 3: Chế độ + Config + Mở sàn -->
+                <div class="wizard-step wizard-step-locked" id="wizard-step-3">
+                    <div class="wizard-step-header">
+                        <span class="wizard-num">3</span>
+                        <h2 class="wizard-title">Chế độ &amp; Cấu hình</h2>
+                    </div>
+
+                    <div class="step3-body">
+                        <!-- Trái: chế độ chơi -->
+                        <div class="step3-left">
+                            <div class="mode-grid-dash">
+                                <button class="mode-card-dash active" data-mode="paper">
+                                    <span class="mode-icon-dash">📷</span>
+                                    <strong>Quét thẻ</strong>
+                                    <span>GV quét thẻ giấy A/B/C/D bằng camera</span>
+                                </button>
+                                <button class="mode-card-dash" data-mode="online">
+                                    <span class="mode-icon-dash">📱</span>
+                                    <strong>Phòng máy</strong>
+                                    <span>HS vào bằng QR, bấm A/B/C/D trên điện thoại</span>
+                                </button>
+                                <button class="mode-card-dash" data-mode="touch">
+                                    <span class="mode-icon-dash">🖐</span>
+                                    <strong>Màn hình tương tác</strong>
+                                    <span>Chạm A–D trực tiếp trên màn chiếu</span>
+                                </button>
+                            </div>
                         </div>
-                        <div id="connect-status" class="connect-status-bar waiting">
-                            <span class="spinner"></span> Đang chờ điện thoại quét QR...
+
+                        <!-- Phải: config -->
+                        <div class="step3-right">
+                            <div class="config-compact">
+                                <div class="config-row-dash">
+                                    <span class="config-label-dash">⏱ Thời gian / câu</span>
+                                    <div class="config-ctrl">
+                                        <button class="btn-stepper" id="btn-time-down">−</button>
+                                        <span id="config-time-val">15</span>
+                                        <span class="config-unit">s</span>
+                                        <button class="btn-stepper" id="btn-time-up">+</button>
+                                    </div>
+                                </div>
+                                <div class="config-row-dash">
+                                    <span class="config-label-dash">🏆 Tính điểm</span>
+                                    <select id="config-scoring" class="config-select-sm">
+                                        <option value="per_question">Mỗi câu = 1 điểm</option>
+                                        <option value="by_time">Nhanh hơn = cao hơn</option>
+                                    </select>
+                                </div>
+                                <div class="config-row-dash">
+                                    <span class="config-label-dash">🔀 Xáo trộn câu</span>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="config-shuffle">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- CTA -->
+                            <div class="dash-cta">
+                                <button class="btn btn-gold btn-xl btn-glow" id="btn-open-arena">
+                                    🔔 Mở sàn thi
+                                </button>
+                                <div id="dash-selection-summary" class="dash-summary"></div>
+                            </div>
                         </div>
                     </div>
+
+                    <!-- THẺ IN (chỉ hiện khi chế độ paper) -->
+                    <div id="dash-print-section" class="dash-print-section hidden">
+                        <div class="dash-print-header">
+                            <span class="dash-print-title">🖨 Thẻ dự thi — in và phát cho học sinh</span>
+                            <button class="btn btn-secondary btn-sm" id="btn-print-all-pdf">📄 Xuất PDF tất cả</button>
+                        </div>
+                        <div id="dash-print-hint" class="print-cards-note">
+                            Mỗi học sinh = 1 thẻ (A trên · B phải · C dưới · D trái). Học sinh <strong>xoay thẻ</strong> sao cho chữ đáp án chọn nằm ở trên cùng rồi giơ lên.
+                        </div>
+                        <div id="cards-loading" class="cards-loading hidden"><span class="spinner-sm"></span> Đang tạo thẻ...</div>
+                        <div id="cards-preview" class="cards-grid cards-preview-grid"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== QUẢN LÝ LỚP ===== -->
+        <section id="view-classes" class="view admin-view">
+            <header class="admin-header">
+                <button class="btn-text back-btn" data-nav="dashboard">← Trang chủ</button>
+                <h2>👥 Quản lý lớp</h2>
+                <button class="btn btn-primary" id="btn-add-class">+ Tạo lớp mới</button>
+            </header>
+            <div id="class-list" class="class-grid"></div>
+        </section>
+
+        <!-- TẠO/SỬA LỚP -->
+        <section id="view-class-form" class="view admin-view">
+            <header class="admin-header">
+                <button class="btn-text back-btn" data-nav="classes">← Quay lại</button>
+                <h2 id="class-form-title">🏫 Tạo lớp mới</h2>
+            </header>
+            <div class="form-card" style="max-width:640px">
+                <div class="form-group">
+                    <label>Tên lớp</label>
+                    <input type="text" id="class-name" placeholder="VD: Lớp 9A1" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Danh sách học sinh <span class="label-hint">(mỗi dòng 1 tên)</span></label>
+                    <div class="student-editor-wrap">
+                        <div id="card-labels-col" class="card-labels-col"></div>
+                        <textarea id="class-students" class="form-textarea student-ta" rows="12"
+                            placeholder="Nguyễn Văn A&#10;Trần Thị B&#10;Lê Văn C"></textarea>
+                    </div>
+                    <div class="import-row">
+                        <button class="btn btn-secondary btn-sm" id="btn-import-students">📥 Nhập từ file (.xlsx/.csv/.txt)</button>
+                        <input type="file" id="file-import-students" accept=".xlsx,.csv,.txt" class="hidden">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-secondary" data-nav="classes">Hủy</button>
+                    <button class="btn btn-primary" id="btn-save-class">💾 Lưu lớp</button>
                 </div>
             </div>
         </section>
 
-        <!-- PRESENTER -->
-        <section id="view-presenter" class="view view-full presenter-view">
-            <header class="pres-header">
-                <div class="pres-header-left">
-                    <span class="pres-title">Thẻ Xoay</span>
-                    <span id="pres-class-badge" class="pres-class-badge"></span>
-                    <span id="pres-scanner-live" class="pres-scanner-live hidden">📱 Đang quét</span>
-                    <button class="btn btn-header-link" id="btn-reconnect-phone">📱 Kết nối lại</button>
-                </div>
-                <div class="pres-header-center">
-                    <button class="btn btn-header" id="btn-font-down">A− Giảm cỡ chữ</button>
-                    <span id="pres-font-size" class="pres-font-size">32</span>
-                    <button class="btn btn-header" id="btn-font-up">A+ Tăng cỡ chữ</button>
-                    <button class="btn btn-header btn-nav" id="btn-pres-prev">‹ CÂU TRƯỚC</button>
-                    <button class="btn btn-header btn-nav" id="btn-pres-next">CÂU TIẾP ›</button>
-                </div>
-                <div class="pres-header-right">
-                    <button class="btn btn-header-danger" id="btn-pres-end">KẾT THÚC PHIÊN</button>
-                    <button class="btn btn-header" id="btn-fullscreen">⛶ TOÀN MÀN HÌNH</button>
+        <!-- ===== QUẢN LÝ BỘ CÂU HỎI ===== -->
+        <section id="view-question-sets" class="view admin-view">
+            <header class="admin-header">
+                <button class="btn-text back-btn" data-nav="dashboard">← Trang chủ</button>
+                <h2>📋 Bộ câu hỏi</h2>
+                <button class="btn btn-primary" id="btn-add-qset">+ Tạo bộ mới</button>
+            </header>
+            <div id="qset-list" class="class-grid"></div>
+        </section>
+
+        <!-- TẠO/SỬA BỘ CÂU HỎI -->
+        <section id="view-qset-form" class="view admin-view">
+            <header class="admin-header">
+                <button class="btn-text back-btn" data-nav="question-sets">← Quay lại</button>
+                <h2 id="qset-form-title">📋 Tạo bộ câu hỏi</h2>
+                <div class="qset-header-actions">
+                    <button class="btn btn-secondary btn-sm" id="btn-import-json">📥 Nhập JSON</button>
+                    <button class="btn btn-secondary btn-sm" id="btn-export-json">📤 Xuất JSON</button>
+                    <button class="btn btn-primary btn-sm" id="btn-ai-import-all">🤖 Nhập bằng AI</button>
+                    <button class="btn btn-secondary btn-sm" id="btn-add-question">+ Thêm câu</button>
                 </div>
             </header>
-            <div id="presenter-disconnect" class="disconnect-banner hidden">⚠ Điện thoại scanner mất kết nối</div>
-            <div class="pres-layout">
-                <div class="pres-main">
-                    <div id="presenter-body" class="pres-body">
-                        <div class="pres-question-card">
-                            <h2 id="pres-question-title" class="pres-question-title"></h2>
-                            <div id="pres-question-text" class="pres-question-text"></div>
-                            <div id="pres-question-image" class="pres-question-image"></div>
+            <div class="form-card">
+                <div class="form-group">
+                    <label>Tên bộ câu hỏi</label>
+                    <input type="text" id="qset-name" placeholder="VD: Lịch sử Việt Nam" class="form-input">
+                </div>
+                <div id="questions-list" class="questions-list"></div>
+                <div class="form-actions">
+                    <button class="btn btn-secondary" data-nav="question-sets">Hủy</button>
+                    <button class="btn btn-primary" id="btn-save-qset">💾 Lưu bộ câu hỏi</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== LỊCH SỬ ===== -->
+        <section id="view-history" class="view admin-view">
+            <header class="admin-header">
+                <h2>📊 Lịch sử phiên thi</h2>
+            </header>
+            <div id="history-list" class="class-grid"></div>
+        </section>
+
+        <!-- ===== THỐNG KÊ ===== -->
+        <section id="view-statistics" class="view admin-view">
+            <header class="admin-header">
+                <button class="btn-text back-btn" data-nav="dashboard">← Trang chủ</button>
+                <h2>📈 Thống kê tổng hợp</h2>
+            </header>
+            <div id="stats-content" class="stats-content"></div>
+        </section>
+
+        <!-- ===== IN THẺ (standalone) ===== -->
+        <section id="view-print-cards" class="view admin-view">
+            <header class="admin-header">
+                <button class="btn-text back-btn" data-nav="dashboard">← Trang chủ</button>
+                <h2>🖨 In bộ thẻ dự thi</h2>
+                <div class="print-actions">
+                    <select id="print-class-select" class="config-select"></select>
+                    <button class="btn btn-primary" id="btn-print-pdf">📄 Xuất PDF tất cả</button>
+                    <button class="btn btn-secondary" id="btn-print-browser">🖨 In trình duyệt</button>
+                </div>
+            </header>
+            <p id="print-class-name" class="subtitle"></p>
+            <p class="print-cards-note">Mỗi học sinh = <strong>1 thẻ</strong> (A trên · B phải · C dưới · D trái). Học sinh <strong>xoay thẻ</strong> sao cho chữ đáp án chọn nằm ở trên cùng rồi giơ lên.</p>
+            <div id="cards-loading-standalone" class="cards-loading hidden"><span class="spinner-sm"></span> Đang tạo thẻ...</div>
+            <div id="cards-preview-standalone" class="cards-grid cards-preview-grid"></div>
+        </section>
+
+        <!-- ===== ANALYTICS ===== -->
+        <section id="view-analytics" class="view admin-view">
+            <header class="admin-header">
+                <button class="btn-text back-btn" id="btn-analytics-back">← Quay lại kết quả</button>
+                <h2>📊 Phân tích chi tiết</h2>
+            </header>
+            <div class="analytics-layout">
+                <div><h3>Học sinh</h3><div id="analytics-students"></div></div>
+                <div><h3>Câu hỏi</h3><div id="analytics-questions"></div></div>
+            </div>
+        </section>
+
+    </main>
+</div><!-- /#admin-shell -->
+
+<!-- ========== LOBBY ========== -->
+<section id="view-lobby" class="view view-full rcv-dark">
+    <div class="rcv-bg-deco" aria-hidden="true"></div>
+    <header class="rcv-header">
+        <div class="rcv-header-left">
+            <span class="rcv-logo-bell">🔔</span>
+            <div class="rcv-title-block">
+                <span class="rcv-app-name">RUNG CHUÔNG VÀNG</span>
+                <span id="lobby-mode-badge" class="rcv-mode-badge">QUÉT THẺ</span>
+            </div>
+            <div class="rcv-meta-pills">
+                <span id="lobby-room-pill" class="rcv-pill room-pill"></span>
+                <span id="lobby-student-count-pill" class="rcv-pill">👥 0 Thí sinh</span>
+                <span id="lobby-q-count-pill" class="rcv-pill">📋 Câu 1/1</span>
+            </div>
+        </div>
+        <div class="rcv-header-right">
+            <button class="rcv-header-btn" id="lobby-btn-bell">🔔 Rung</button>
+            <button class="rcv-header-btn" id="lobby-btn-sound">🔊</button>
+            <button class="rcv-header-btn" id="lobby-btn-timer">⏱ <span id="lobby-timer-label">15s</span></button>
+            <button class="rcv-header-btn" id="lobby-btn-qr">⠿ QR</button>
+            <button class="rcv-header-btn" id="lobby-btn-fullscreen">⛶</button>
+            <button class="rcv-header-btn rcv-btn-exit" id="lobby-btn-exit">← Rời</button>
+        </div>
+    </header>
+    <div class="lobby-body">
+        <h1 class="lobby-welcome-title">CHÀO MỪNG ĐẾN ĐẤU TRƯỜNG</h1>
+        <p id="lobby-desc" class="lobby-desc"></p>
+        <div class="lobby-room-card">
+            <div class="lobby-room-label">MÃ PHÒNG THI ĐẤU</div>
+            <div id="lobby-room-code" class="lobby-room-code">------</div>
+            <div class="lobby-room-meta">
+                <span id="lobby-total-q">📋 0 câu hỏi</span>
+                <span id="lobby-joined-count">👥 0 Thí sinh</span>
+                <span id="lobby-mode-info" class="lobby-mode-pill"></span>
+            </div>
+            <button class="lobby-qr-toggle-btn" id="btn-toggle-qr">⠿ Mở mã QR / link học sinh vào phòng</button>
+            <div id="lobby-qr-area" class="lobby-qr-area hidden">
+                <div id="lobby-qr-canvas" class="lobby-qr-box"></div>
+                <div class="lobby-qr-link-row">
+                    <input type="text" id="lobby-join-link" class="lobby-link-input" readonly>
+                    <button class="btn btn-secondary btn-sm" id="btn-copy-lobby-link">📋 Chép</button>
+                </div>
+            </div>
+        </div>
+        <div class="lobby-students-panel">
+            <div class="lobby-students-title" id="lobby-students-title">DANH SÁCH SĨ TỬ ĐÃ GHI DANH (0)</div>
+            <div id="lobby-students-list" class="lobby-students-chips"></div>
+            <div id="lobby-waiting-hint" class="lobby-waiting-hint hidden"></div>
+        </div>
+    </div>
+    <footer class="rcv-footer">
+        <button class="btn btn-gold btn-xl" id="btn-start-game">✨ Bắt đầu cuộc thi</button>
+        <button class="btn btn-dark" id="btn-end-lobby">Kết thúc</button>
+    </footer>
+</section>
+
+<!-- ========== PRESENTER – QUÉT THẺ ========== -->
+<section id="view-presenter" class="view view-full rcv-dark presenter-view">
+    <div class="rcv-bg-deco" aria-hidden="true"></div>
+    <header class="rcv-header">
+        <div class="rcv-header-left">
+            <span class="rcv-logo-bell">🔔</span>
+            <div class="rcv-title-block">
+                <span class="rcv-app-name">RUNG CHUÔNG VÀNG</span>
+                <span class="rcv-mode-badge">QUÉT THẺ</span>
+            </div>
+            <div class="rcv-meta-pills">
+                <span id="pres-room-pill" class="rcv-pill room-pill"></span>
+                <span id="pres-student-pill" class="rcv-pill">👥 0</span>
+                <span id="pres-q-pill" class="rcv-pill">Câu 1/1</span>
+            </div>
+        </div>
+        <div class="rcv-header-right">
+            <button class="rcv-header-btn" id="pres-btn-bell">🔔</button>
+            <button class="rcv-header-btn" id="pres-btn-sound">🔊</button>
+            <button class="rcv-header-btn" id="pres-btn-timer">⏱ <span id="pres-timer-label">15s</span></button>
+            <button class="rcv-header-btn" id="pres-btn-qr">⠿ QR</button>
+            <button class="rcv-header-btn" id="pres-btn-fullscreen">⛶</button>
+            <button class="rcv-header-btn rcv-btn-exit" id="pres-btn-exit">← Rời</button>
+        </div>
+    </header>
+    <div id="presenter-disconnect" class="disconnect-banner hidden">⚠ Điện thoại scanner mất kết nối</div>
+    <div class="pres-status-bar">
+        <span id="pres-q-status-pill" class="pres-status-pill active-pill">🎯 CÂU HỎI 1 / 1</span>
+        <span id="pres-answer-status-pill" class="pres-status-pill waiting-pill">⏳ ĐANG NHẬN ĐÁP ÁN (0/0)</span>
+        <div class="pres-status-right">
+            <span id="pres-submitted-count">Đã nộp: 0 / 0</span>
+            <div class="pres-mini-progress"><div id="pres-mini-fill" class="pres-mini-fill"></div></div>
+            <span id="pres-pct-label">0%</span>
+        </div>
+    </div>
+    <div class="pres-layout">
+        <div class="pres-main">
+            <div class="pres-question-card">
+                <div id="pres-question-text" class="pres-question-text"></div>
+                <div id="pres-question-image" class="pres-question-image"></div>
+            </div>
+            <div id="pres-answers" class="pres-answers-grid"></div>
+            <div id="presenter-result" class="pres-result hidden">
+                <div id="pres-result-bars" class="result-bars"></div>
+                <div class="pres-detail-panel">
+                    <div class="pres-detail-title">🏆 Chi tiết câu này
+                        <button class="btn btn-secondary btn-sm" id="btn-toggle-names">👁 Ẩn tên</button>
+                    </div>
+                    <div class="pres-detail-cols">
+                        <div class="pres-detail-col correct-col">
+                            <div class="detail-col-title">✅ Đúng (<span id="pres-correct-count">0</span>)</div>
+                            <div id="pres-correct-list" class="detail-name-list"></div>
                         </div>
-                        <div id="pres-answers" class="pres-answers-grid"></div>
+                        <div class="pres-detail-col wrong-col">
+                            <div class="detail-col-title">❌ Sai (<span id="pres-wrong-count">0</span>)</div>
+                            <div id="pres-wrong-list" class="detail-name-list"></div>
+                        </div>
+                        <div class="pres-detail-col noans-col">
+                            <div class="detail-col-title">⭕ Chưa nộp (<span id="pres-noans-count">0</span>)</div>
+                            <div id="pres-noans-list" class="detail-name-list"></div>
+                        </div>
                     </div>
-                    <div id="presenter-result" class="pres-result hidden">
-                        <div id="pres-correct-banner" class="pres-correct-banner"></div>
-                        <div id="pres-result-bars" class="result-bars"></div>
-                    </div>
-                </div>
-                <aside class="pres-sidebar">
-                    <div class="pres-sidebar-head">
-                        <div class="pres-progress-bar"><div id="pres-progress-fill" class="pres-progress-fill"></div></div>
-                        <span id="pres-answered">0/13 đã quét</span>
-                        <span id="pres-pending-label" class="pres-pending-label">⏳ Chưa quét</span>
-                    </div>
-                    <div id="pres-student-list" class="pres-student-list"></div>
-                </aside>
-            </div>
-        </section>
-
-        <!-- BẢNG XẾP HẠNG -->
-        <section id="view-ranking" class="view view-full view-ranking">
-            <div class="ranking-stars" aria-hidden="true"></div>
-            <div class="ranking-screen">
-                <div class="ranking-trophy">🏆</div>
-                <h1>KẾT QUẢ ÔN TẬP</h1>
-                <p id="rank-cheer" class="rank-cheer"></p>
-                <p id="rank-meta" class="rank-meta"></p>
-                <div id="rank-podium" class="rank-podium"></div>
-                <div class="rank-table-wrap">
-                    <table id="rank-table" class="rank-table">
-                        <thead><tr><th>Hạng</th><th>Học sinh</th><th>Đúng</th><th>Sai</th><th>Không TL</th><th>Điểm</th><th>Tỷ lệ</th></tr></thead>
-                        <tbody></tbody>
-                    </table>
-                </div>
-                <div class="ranking-actions">
-                    <button class="btn btn-secondary" id="btn-analyze-session">📊 Phân tích</button>
-                    <button class="btn btn-primary" id="btn-back-home">Về trang chủ</button>
                 </div>
             </div>
-        </section>
+        </div>
+        <aside class="pres-sidebar">
+            <div class="pres-sidebar-head">
+                <div class="pres-progress-bar"><div id="pres-progress-fill" class="pres-progress-fill"></div></div>
+                <span id="pres-answered">0/0 đã quét</span>
+            </div>
+            <div class="pres-scanner-live-row">
+                <span id="pres-scanner-live" class="hidden">📱 Đang quét</span>
+                <button class="btn-text" id="btn-reconnect-phone">📱 Kết nối lại</button>
+            </div>
+            <div class="pres-sidebar-controls">
+                <button class="btn btn-secondary btn-sm" id="btn-font-down">A−</button>
+                <span id="pres-font-size" class="pres-font-label">32</span>
+                <button class="btn btn-secondary btn-sm" id="btn-font-up">A+</button>
+            </div>
+            <div id="pres-student-list" class="pres-student-list"></div>
+            <div class="pres-nav-btns">
+                <button class="btn btn-secondary" id="btn-pres-prev">‹ Trước</button>
+                <button class="btn btn-primary" id="btn-pres-next">Tiếp ›</button>
+            </div>
+            <button class="btn btn-danger btn-block" id="btn-pres-end">🛑 Kết thúc</button>
+        </aside>
+    </div>
+</section>
+
+<!-- ========== GAME – PHÒNG MÁY ========== -->
+<section id="view-game-online" class="view view-full rcv-dark">
+    <div class="rcv-bg-deco" aria-hidden="true"></div>
+    <header class="rcv-header">
+        <div class="rcv-header-left">
+            <span class="rcv-logo-bell">🔔</span>
+            <div class="rcv-title-block">
+                <span class="rcv-app-name">RUNG CHUÔNG VÀNG</span>
+                <span class="rcv-mode-badge mode-online">PHÒNG MÁY</span>
+            </div>
+            <div class="rcv-meta-pills">
+                <span id="go-room-pill" class="rcv-pill room-pill"></span>
+                <span id="go-student-pill" class="rcv-pill">👥 0</span>
+                <span id="go-q-pill" class="rcv-pill">Câu 1/1</span>
+            </div>
+        </div>
+        <div class="rcv-header-right">
+            <button class="rcv-header-btn" id="go-btn-bell">🔔</button>
+            <button class="rcv-header-btn" id="go-btn-sound">🔊</button>
+            <button class="rcv-header-btn go-timer-btn" id="go-timer-btn">⏱ <span id="go-timer-display">15s</span></button>
+            <button class="rcv-header-btn" id="go-btn-qr">⠿ QR</button>
+            <button class="rcv-header-btn" id="go-btn-fullscreen">⛶</button>
+            <button class="rcv-header-btn rcv-btn-exit" id="go-btn-exit">← Rời</button>
+        </div>
+    </header>
+    <div class="pres-status-bar">
+        <span id="go-q-status-pill" class="pres-status-pill active-pill">🎯 CÂU HỎI 1 / 1</span>
+        <span id="go-answer-status-pill" class="pres-status-pill waiting-pill">⏳ ĐANG NHẬN ĐÁP ÁN (0/0)</span>
+        <div class="pres-status-right">
+            <div class="go-countdown-wrap">
+                <svg class="go-countdown-ring" viewBox="0 0 44 44">
+                    <circle cx="22" cy="22" r="18" class="go-ring-bg"/>
+                    <circle cx="22" cy="22" r="18" class="go-ring-fill" id="go-ring-fill"/>
+                </svg>
+                <span id="go-countdown-num" class="go-countdown-num">15</span>
+            </div>
+            <button class="rcv-header-btn" id="go-btn-pause">⏸</button>
+            <button class="rcv-header-btn" id="go-btn-add-time">+10s</button>
+            <span id="go-submitted-count">Đã nộp: 0 / 0</span>
+            <div class="pres-mini-progress"><div id="go-mini-fill" class="pres-mini-fill"></div></div>
+            <span id="go-pct-label">0%</span>
+        </div>
+    </div>
+    <div id="go-question-wrap" class="go-question-wrap">
+        <div class="go-question-card">
+            <div id="go-question-text" class="go-question-text"></div>
+            <div id="go-question-image" class="go-question-image"></div>
+        </div>
+        <div id="go-answers" class="go-answers-grid"></div>
+    </div>
+    <div id="go-result-panel" class="go-result-panel hidden">
+        <div id="go-result-bars" class="result-bars"></div>
+        <div class="pres-detail-panel">
+            <div class="pres-detail-title">🏆 Chi tiết câu này
+                <button class="btn btn-secondary btn-sm" id="go-btn-toggle-names">👁 Ẩn tên</button>
+            </div>
+            <div class="pres-detail-cols">
+                <div class="pres-detail-col correct-col">
+                    <div class="detail-col-title">✅ Đúng (<span id="go-correct-count">0</span>)</div>
+                    <div id="go-correct-list" class="detail-name-list"></div>
+                </div>
+                <div class="pres-detail-col wrong-col">
+                    <div class="detail-col-title">❌ Sai (<span id="go-wrong-count">0</span>)</div>
+                    <div id="go-wrong-list" class="detail-name-list"></div>
+                </div>
+                <div class="pres-detail-col noans-col">
+                    <div class="detail-col-title">⭕ Chưa nộp (<span id="go-noans-count">0</span>)</div>
+                    <div id="go-noans-list" class="detail-name-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="rcv-footer">
+        <button class="btn btn-gold btn-xl" id="go-btn-start">✨ Bắt đầu cuộc thi</button>
+        <button class="btn btn-dark" id="go-btn-end">Kết thúc</button>
+    </footer>
+</section>
+
+<!-- ========== GAME – MÀN HÌNH TƯƠNG TÁC ========== -->
+<section id="view-game-touch" class="view view-full rcv-dark">
+    <div class="rcv-bg-deco" aria-hidden="true"></div>
+    <header class="rcv-header">
+        <div class="rcv-header-left">
+            <span class="rcv-logo-bell">🔔</span>
+            <div class="rcv-title-block">
+                <span class="rcv-app-name">RUNG CHUÔNG VÀNG</span>
+                <span class="rcv-mode-badge mode-touch">MÀN HÌNH TƯƠNG TÁC</span>
+            </div>
+            <div class="rcv-meta-pills">
+                <span id="touch-student-pill" class="rcv-pill">👤 —</span>
+                <span id="touch-q-pill" class="rcv-pill">Câu 1/1</span>
+            </div>
+        </div>
+        <div class="rcv-header-right">
+            <button class="rcv-header-btn" id="touch-btn-sound">🔊</button>
+            <button class="rcv-header-btn" id="touch-btn-fullscreen">⛶</button>
+            <button class="rcv-header-btn rcv-btn-exit" id="touch-btn-exit">← Rời</button>
+        </div>
+    </header>
+    <div id="touch-pick-student" class="touch-pick-student">
+        <h2 class="touch-pick-title">Chọn thí sinh</h2>
+        <div id="touch-student-grid" class="touch-student-grid"></div>
+    </div>
+    <div id="touch-game-area" class="touch-game-area hidden">
+        <div class="go-question-card">
+            <div class="touch-q-num" id="touch-q-num">Câu 1 / 1</div>
+            <div id="touch-question-text" class="go-question-text"></div>
+            <div id="touch-question-image" class="go-question-image"></div>
+        </div>
+        <div class="touch-answer-countdown">
+            <div class="go-countdown-wrap">
+                <svg class="go-countdown-ring" viewBox="0 0 44 44">
+                    <circle cx="22" cy="22" r="18" class="go-ring-bg"/>
+                    <circle cx="22" cy="22" r="18" class="go-ring-fill" id="touch-ring-fill"/>
+                </svg>
+                <span id="touch-countdown-num" class="go-countdown-num">15</span>
+            </div>
+        </div>
+        <div id="touch-answers" class="touch-answers-grid"></div>
+    </div>
+    <div id="touch-result-area" class="touch-result-area hidden">
+        <div id="touch-result-banner" class="touch-result-banner"></div>
+        <div id="touch-result-extra" class="touch-result-extra hidden"></div>
+        <button class="btn btn-gold btn-xl" id="touch-btn-next">Câu tiếp theo ›</button>
     </div>
 
-    <div id="modal-overlay" class="modal-overlay hidden">
-        <div id="modal-box" class="modal-box"></div>
-    </div>
-    <div id="toast-container" class="toast-container"></div>
-    <div id="print-area" class="print-area"></div>
-    <input type="file" id="file-import-json" accept=".json" class="hidden">
+    <!-- Duel area: 2 đội song song (inject bằng JS) -->
+    <div id="touch-duel-area" class="touch-duel-area hidden"></div>
+    <footer class="rcv-footer">
+        <button class="btn btn-dark" id="touch-btn-end">🛑 Kết thúc</button>
+    </footer>
+</section>
 
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
-    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-    <script src="shared/idb-store.js"></script>
-    <script src="config.js"></script>
-    <script src="app.js"></script>
+<!-- ========== BẢNG XẾP HẠNG ========== -->
+<section id="view-ranking" class="view view-full rcv-dark view-ranking">
+    <div class="rcv-bg-deco" aria-hidden="true"></div>
+    <div class="ranking-screen">
+        <div class="ranking-trophy">🏆</div>
+        <h1 class="ranking-title">KẾT QUẢ CUỘC THI</h1>
+        <p id="rank-cheer" class="rank-cheer"></p>
+        <p id="rank-meta" class="rank-meta"></p>
+        <div id="rank-podium" class="rank-podium"></div>
+        <div class="rank-table-wrap">
+            <table id="rank-table" class="rank-table">
+                <thead><tr><th>Hạng</th><th>Học sinh</th><th>Đúng</th><th>Sai</th><th>Không TL</th><th>Điểm</th><th>%</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class="ranking-actions">
+            <button class="btn btn-secondary" id="btn-analyze-session">📊 Phân tích</button>
+            <button class="btn btn-secondary" id="btn-ranking-music">🎵 Bật nhạc</button>
+            <label class="btn btn-secondary" style="cursor:pointer">
+                📂 Upload nhạc<input type="file" id="file-bg-music" accept="audio/*" class="hidden">
+            </label>
+            <input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.35" title="Âm lượng" style="width:80px;accent-color:var(--gold)">
+            <button class="btn btn-gold" id="btn-back-home">🏠 Về trang chủ</button>
+        </div>
+    </div>
+</section>
+
+</div><!-- /#app -->
+
+<div id="modal-overlay" class="modal-overlay hidden">
+    <div id="modal-box" class="modal-box"></div>
+</div>
+<div id="toast-container" class="toast-container"></div>
+<div id="print-area" class="print-area"></div>
+<input type="file" id="file-import-json" accept=".json" class="hidden">
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="shared/idb-store.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
