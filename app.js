@@ -2177,6 +2177,12 @@ function renderTouchDuel(session) {
                 <span class="duel-team-name">${label}</span>
                 <span class="duel-team-score" id="duel-score-${team}">${touchState['score'+team.toUpperCase()]}</span>
             </div>
+            <!-- Câu hỏi nằm ngay trên 4 đáp án của đội -->
+            <div class="duel-q-box">
+                <div class="duel-q-num">Câu ${qIdx+1} / ${qTotal}</div>
+                <div class="duel-q-text">${renderAnswerText(qCurr.question)}</div>
+                ${qCurr.questionImage ? `<img src="${qCurr.questionImage}" class="duel-q-img" alt="">` : ''}
+            </div>
             <div class="duel-answers" id="duel-answers-${team}">
                 ${['A','B','C','D'].map(letter => {
                     const ans = qCurr.answers?.find(a => a.id === letter) || { text: letter };
@@ -2189,13 +2195,6 @@ function renderTouchDuel(session) {
             <div class="duel-status" id="duel-status-${team}">Chạm để chọn đáp án</div>
         </div>`;
     };
-
-    const qBHtml = touchState.questionsB ? `
-        <div class="duel-question-wrap duel-question-b">
-            <div class="duel-q-num">Đội B — Câu ${qIdx+1}</div>
-            <div class="duel-q-text">${renderAnswerText(qB.question)}</div>
-            ${qB.questionImage ? `<img src="${qB.questionImage}" class="duel-q-img" alt="">` : ''}
-        </div>` : '';
 
     duelEl.innerHTML = `
         <div class="duel-score-banner">
@@ -2211,17 +2210,7 @@ function renderTouchDuel(session) {
         </div>
         <div class="duel-main">
             ${teamPanel('a','🔴 Đội A')}
-            <div class="duel-center">
-                <div class="duel-question-wrap">
-                    <div class="duel-q-num">Câu ${qIdx+1} / ${qTotal}</div>
-                    <div class="duel-q-text">${renderAnswerText(q.question)}</div>
-                    ${q.questionImage ? `<img src="${q.questionImage}" class="duel-q-img" alt="">` : ''}
-                </div>
-                ${touchState.questionsB ? `<div class="duel-sep-label">▲ Đội A &nbsp;|&nbsp; Đội B ▼</div>
-                <div class="duel-question-wrap duel-question-b">
-                    <div class="duel-q-text">${renderAnswerText(qB.question)}</div>
-                </div>` : ''}
-            </div>
+            <div class="duel-divider"></div>
             ${teamPanel('b','🔵 Đội B')}
         </div>`;
 

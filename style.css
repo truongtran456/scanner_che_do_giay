@@ -934,56 +934,122 @@ body { font-family: var(--font); color: var(--text-dark); background: var(--bg-a
 @keyframes ansChosenPulse { 0%{transform:scale(1)} 40%{transform:scale(1.06)} 100%{transform:scale(1)} }
 .touch-ans-btn.touch-selected { animation:ansChosenPulse .3s ease; box-shadow:0 0 0 3px #fff, 0 0 24px rgba(255,255,255,.35); }
 
+
+
 /* ===== DASH MUSIC ===== */
-.dash-hero { flex-wrap: wrap; }
+.dash-hero { flex-wrap:wrap; }
 .dash-music-ctrl { display:flex; align-items:center; gap:.5rem; flex-shrink:0; }
 .dash-music-btn { display:flex; align-items:center; gap:.3rem; background:rgba(245,166,35,.15); border:1px solid rgba(245,166,35,.4); color:#92400e; padding:.4rem .8rem; border-radius:10px; font-weight:700; font-size:.82rem; cursor:pointer; font-family:var(--font); }
 .dash-music-btn:hover { background:rgba(245,166,35,.25); }
 .dash-music-toggle { background:rgba(245,166,35,.2); border:1px solid rgba(245,166,35,.4); color:#92400e; width:30px; height:30px; border-radius:50%; font-size:.85rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
 .dash-vol-slider { width:70px; accent-color:var(--gold); }
 
-/* ===== TEAM SETUP mới ===== */
-.team-setup-wrap { display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:.7rem; width:100%; align-items:start; }
+/* ===== TEAM SETUP ===== */
+.team-setup-wrap { display:grid; grid-template-columns:1fr 1.3fr 1fr; gap:.7rem; width:100%; align-items:start; }
 @media(max-width:640px){ .team-setup-wrap { grid-template-columns:1fr; } }
 .team-center-col { background:rgba(255,255,255,.04); border-radius:12px; padding:.7rem; }
 .team-col { background:rgba(255,255,255,.05); border-radius:12px; padding:.7rem; }
-
-/* Pool học sinh mới */
 .team-pool-grid { display:flex; flex-direction:column; gap:.35rem; }
 .team-pool-student { display:flex; align-items:center; gap:.4rem; padding:.3rem .5rem; background:rgba(255,255,255,.06); border-radius:8px; }
 .team-pool-name { flex:1; font-size:.85rem; color:#fff; }
 .team-pool-name.assigned-A { color:#ff9090; font-weight:600; }
 .team-pool-name.assigned-B { color:#90c8ff; font-weight:600; }
 .team-assign-btn { width:26px; height:26px; border:none; border-radius:50%; cursor:pointer; font-size:.85rem; display:flex; align-items:center; justify-content:center; transition:transform .1s; flex-shrink:0; }
-.team-assign-btn.btn-a { background:rgba(232,64,64,.3); }
-.team-assign-btn.btn-a:hover { background:rgba(232,64,64,.7); transform:scale(1.15); }
-.team-assign-btn.btn-b { background:rgba(37,99,235,.3); }
-.team-assign-btn.btn-b:hover { background:rgba(37,99,235,.7); transform:scale(1.15); }
+.team-assign-btn.btn-a { background:rgba(232,64,64,.3); } .team-assign-btn.btn-a:hover { background:rgba(232,64,64,.7); transform:scale(1.15); }
+.team-assign-btn.btn-b { background:rgba(37,99,235,.3); }  .team-assign-btn.btn-b:hover { background:rgba(37,99,235,.7); transform:scale(1.15); }
 .team-remove-assign { width:22px; height:22px; border:none; background:rgba(255,255,255,.1); border-radius:50%; cursor:pointer; font-size:.7rem; color:rgba(255,255,255,.5); flex-shrink:0; }
 .duel-qset-option { display:flex; align-items:center; gap:.6rem; margin-top:.6rem; padding-top:.6rem; border-top:1px solid rgba(255,255,255,.08); }
 .duel-qset-label { font-size:.82rem; font-weight:700; color:rgba(255,255,255,.65); }
+.team-empty { color:rgba(255,255,255,.25); font-size:.8rem; padding:.4rem; }
 
-/* ===== DUEL MAIN layout (câu hỏi giữa, 2 đội hai bên) ===== */
-.touch-duel-area { flex:1; display:flex; flex-direction:column; overflow:hidden; }
-.duel-main { flex:1; display:grid; grid-template-columns:1fr minmax(220px,1.2fr) 1fr; min-height:0; }
-@media(max-width:640px){ .duel-main { grid-template-columns:1fr; } }
-.duel-center { display:flex; flex-direction:column; justify-content:center; padding:.6rem; border-left:1px solid rgba(255,255,255,.06); border-right:1px solid rgba(255,255,255,.06); overflow-y:auto; }
-.duel-sep-label { text-align:center; font-size:.72rem; color:rgba(255,255,255,.35); padding:.3rem 0; }
-.duel-question-b { margin-top:.4rem; border-top:1px dashed rgba(255,255,255,.1); padding-top:.4rem; }
-.duel-q-text { font-size:clamp(.82rem,1.8vw,1.1rem); color:#fff; font-weight:600; line-height:1.5; }
-.duel-team-panel { display:flex; flex-direction:column; padding:.5rem .6rem; gap:.4rem; }
-.duel-answers { display:grid; grid-template-columns:1fr 1fr; gap:.35rem; flex:1; }
-.duel-ans-btn { display:flex; align-items:center; gap:.3rem; padding:.5rem .6rem; border-radius:9px; border:none; color:#fff; cursor:pointer; font-family:var(--font); font-size:clamp(.72rem,1.5vw,.85rem); font-weight:600; transition:transform .1s; min-height:46px; }
-.duel-ans-label { flex:1; text-align:left; }
-.duel-score-banner { display:flex; align-items:center; justify-content:space-between; padding:.4rem .8rem; background:rgba(0,0,0,.45); border-bottom:1px solid rgba(255,255,255,.08); flex-shrink:0; }
+/* ===== TOUCH DUEL — màn hình chia ĐÔI, câu hỏi trên đáp án ===== */
+.touch-duel-area { flex:1; display:flex; flex-direction:column; overflow:hidden; position:relative; z-index:1; }
 
-/* Touch mode centering */
-#view-game-touch .touch-pick-student,
-#view-game-touch .touch-game-area,
-#view-game-touch .touch-result-area {
-    justify-content: center;
-    align-items: center;
+/* Score banner trên cùng */
+.duel-score-banner {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:.4rem 1rem; background:rgba(0,0,0,.5);
+    border-bottom:2px solid rgba(255,255,255,.08); flex-shrink:0;
 }
-.touch-pick-title { text-align:center; }
-.touch-mode-grid { justify-items:center; }
-.touch-mode-btn { text-align:center; }
+.duel-score-team { font-size:1.1rem; font-weight:800; }
+.team-a-score { color:#ff8080; }
+.team-b-score { color:#80c8ff; }
+.duel-timer-wrap { position:relative; width:44px; height:44px; display:flex; align-items:center; justify-content:center; }
+
+/* Main: 2 panel + divider */
+.duel-main { flex:1; display:grid; grid-template-columns:1fr 2px 1fr; min-height:0; overflow:hidden; }
+.duel-divider { background:rgba(255,255,255,.12); }
+
+/* Mỗi panel = câu hỏi + 4 nút ABCD + status */
+.duel-team-panel { display:flex; flex-direction:column; padding:.6rem; gap:.5rem; overflow:hidden; }
+.duel-a { background:rgba(220,38,38,.07); }
+.duel-b { background:rgba(37,99,235,.07); }
+
+.duel-team-header { display:flex; justify-content:space-between; align-items:center; flex-shrink:0; }
+.duel-a-hdr .duel-team-name { color:#fca5a5; font-weight:800; font-size:1rem; }
+.duel-b-hdr .duel-team-name { color:#93c5fd; font-weight:800; font-size:1rem; }
+.duel-team-score { font-family:var(--font-display); font-size:1.6rem; font-weight:700; color:var(--gold-bright); }
+
+/* Câu hỏi mỗi đội */
+.duel-q-box { background:rgba(255,255,255,.07); border-radius:10px; padding:.6rem .8rem; flex-shrink:0; }
+.duel-q-num { font-size:.68rem; font-weight:700; color:var(--gold); letter-spacing:.08em; margin-bottom:.2rem; }
+.duel-q-text { font-size:clamp(.82rem,1.6vw,1.05rem); color:#fff; font-weight:600; line-height:1.5; }
+.duel-q-img { max-height:80px; border-radius:6px; margin-top:.3rem; width:100%; object-fit:contain; }
+
+/* 4 nút ABCD - 2×2 grid, lấp đầy khoảng còn lại */
+.duel-answers { display:grid; grid-template-columns:1fr 1fr; gap:.35rem; flex:1; min-height:0; }
+.duel-ans-btn {
+    display:flex; align-items:center; gap:.35rem;
+    padding:.5rem .6rem; border-radius:10px; border:none;
+    color:#fff; cursor:pointer; font-family:var(--font);
+    font-size:clamp(.72rem,1.4vw,.88rem); font-weight:600;
+    transition:transform .1s, box-shadow .15s;
+    min-height:0; height:100%;
+    word-break:break-word;
+}
+.duel-ans-btn:active { transform:scale(.96); }
+.duel-ans-A { background:linear-gradient(135deg,var(--ans-a),#8b0000); }
+.duel-ans-B { background:linear-gradient(135deg,var(--ans-b),#1a3fa0); }
+.duel-ans-C { background:linear-gradient(135deg,var(--ans-c),#704800); }
+.duel-ans-D { background:linear-gradient(135deg,var(--ans-d),#0d5230); }
+.duel-ans-btn.duel-selected { box-shadow:0 0 0 3px #fff, 0 0 20px rgba(255,255,255,.35); transform:scale(1.03); animation:ansChosenPulse .3s ease; }
+.duel-ans-btn:disabled { cursor:not-allowed; opacity:.6; transform:none !important; }
+.duel-ans-btn.duel-reveal-correct { box-shadow:0 0 0 3px #5ef0a0, 0 0 16px rgba(94,240,160,.4); }
+.duel-ans-badge { width:24px; height:24px; border-radius:5px; background:rgba(0,0,0,.3); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.78rem; flex-shrink:0; }
+.duel-ans-label { flex:1; text-align:left; }
+.duel-status { font-size:.75rem; color:rgba(255,255,255,.55); text-align:center; padding:.2rem 0; flex-shrink:0; }
+
+/* Result states */
+.duel-team-panel.duel-correct { background:rgba(34,160,107,.2) !important; }
+.duel-team-panel.duel-wrong   { background:rgba(232,64,64,.18) !important; }
+.duel-team-panel.duel-timeout { background:rgba(255,255,255,.04) !important; }
+
+/* Touch mode — tất cả màn chọn/kết quả cân giữa */
+.touch-pick-student { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1.5rem; gap:1rem; flex:1; }
+.touch-pick-title { font-family:var(--font-display); font-size:1.6rem; color:var(--gold-bright); letter-spacing:.06em; text-align:center; }
+.touch-game-area { justify-content:center; align-items:center; }
+.touch-result-area { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.2rem; padding:2rem; flex:1; }
+.touch-mode-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; width:100%; max-width:560px; }
+@media(max-width:500px){ .touch-mode-grid { grid-template-columns:1fr; } }
+.touch-mode-btn { display:flex; flex-direction:column; align-items:center; gap:.3rem; padding:1.1rem .8rem; border:2px solid rgba(255,255,255,.15); border-radius:var(--radius); background:rgba(255,255,255,.07); color:#fff; cursor:pointer; font-family:var(--font); text-align:center; transition:all .15s; }
+.touch-mode-btn:hover { border-color:var(--gold); background:rgba(245,166,35,.12); }
+.touch-mode-icon { font-size:1.8rem; }
+.touch-mode-btn strong { font-size:.95rem; }
+.touch-mode-btn span { font-size:.75rem; color:rgba(255,255,255,.55); line-height:1.4; }
+.touch-pick-header { display:flex; align-items:center; gap:.8rem; align-self:flex-start; }
+.touch-back-btn { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); color:rgba(255,255,255,.8); padding:.3rem .7rem; border-radius:8px; cursor:pointer; font-family:var(--font); font-size:.82rem; }
+.touch-select-hint { font-size:.82rem; color:rgba(255,255,255,.5); align-self:flex-start; }
+.touch-start-row { display:flex; gap:.8rem; justify-content:center; margin-top:.5rem; align-self:center; }
+.queue-chip { background:rgba(245,166,35,.2); border:1px solid rgba(245,166,35,.4); color:var(--gold-bright); padding:.2rem .6rem; border-radius:20px; font-size:.82rem; font-weight:600; }
+.touch-queue-preview { display:flex; flex-wrap:wrap; gap:.4rem; align-self:flex-start; }
+.touch-student-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:.5rem; width:100%; max-width:600px; }
+.touch-student-btn { background:rgba(255,255,255,.08); border:2px solid rgba(255,255,255,.15); border-radius:10px; padding:.65rem .5rem; color:#fff; font-family:var(--font); font-size:.88rem; font-weight:600; cursor:pointer; text-align:center; transition:all .15s; }
+.touch-student-btn:hover { border-color:var(--gold); background:rgba(245,166,35,.15); }
+.touch-student-btn.queued { border-color:var(--gold); background:rgba(245,166,35,.2); }
+.touch-student-btn.in-team { opacity:.4; cursor:not-allowed; }
+.queue-badge { display:inline-flex; width:18px; height:18px; border-radius:50%; background:var(--gold); color:#1a0a00; font-size:.7rem; font-weight:800; align-items:center; justify-content:center; margin-left:.3rem; vertical-align:middle; }
+/* Touch correct answer reveal */
+.touch-correct-ans { display:flex; align-items:center; gap:.5rem; background:rgba(34,160,107,.2); border:1px solid rgba(34,160,107,.4); border-radius:10px; padding:.5rem .9rem; font-size:.9rem; color:#5ef0a0; font-weight:600; }
+/* Answer animation */
+@keyframes ansChosenPulse { 0%{transform:scale(1)} 40%{transform:scale(1.05)} 100%{transform:scale(1)} }
+.touch-ans-btn.touch-selected { animation:ansChosenPulse .3s ease; box-shadow:0 0 0 3px #fff, 0 0 20px rgba(255,255,255,.3); }
