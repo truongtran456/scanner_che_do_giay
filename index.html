@@ -169,7 +169,10 @@
                     <div id="dash-print-section" class="dash-print-section hidden">
                         <div class="dash-print-header">
                             <span class="dash-print-title">🖨 Thẻ dự thi — in và phát cho học sinh</span>
-                            <button class="btn btn-secondary btn-sm" id="btn-print-all-pdf">📄 Xuất PDF tất cả</button>
+                            <div style="display:flex;gap:.5rem">
+                                <button class="btn btn-primary btn-sm" id="btn-print-all-pdf">🖨 In tất cả (PDF)</button>
+                                <button class="btn btn-secondary btn-sm" id="btn-print-browser-dash">🖨 Trình duyệt</button>
+                            </div>
                         </div>
                         <div id="dash-print-hint" class="print-cards-note">
                             Mỗi học sinh = 1 thẻ (A trên · B phải · C dưới · D trái). Học sinh <strong>xoay thẻ</strong> sao cho chữ đáp án chọn nằm ở trên cùng rồi giơ lên.
@@ -281,7 +284,8 @@
                 <h2>🖨 In bộ thẻ dự thi</h2>
                 <div class="print-actions">
                     <select id="print-class-select" class="config-select"></select>
-                    <button class="btn btn-primary" id="btn-print-pdf">📄 Xuất PDF tất cả</button>
+                    <button class="btn btn-primary" id="btn-print-all-class">🖨 In tất cả thẻ (PDF)</button>
+                    <button class="btn btn-secondary" id="btn-print-pdf">📄 Từng thẻ</button>
                     <button class="btn btn-secondary" id="btn-print-browser">🖨 In trình duyệt</button>
                 </div>
             </header>

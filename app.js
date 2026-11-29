@@ -3033,9 +3033,11 @@ function bindEvents() {
     $('#btn-print-all-pdf')?.addEventListener('click', async () => {
         const cls = DataStore.getClass(appState.currentClassId);
         if (!cls?.students?.length) { showToast('Chọn lớp trước'); return; }
-        showToast('Đang xuất PDF...');
+        showToast(`Đang xuất ${cls.students.length} thẻ...`);
         for (const st of cls.students) { await downloadCardPdf(cls.id, st.id); await new Promise(r => setTimeout(r, 300)); }
+        showToast(`✅ Đã xuất ${cls.students.length} thẻ!`, 3000);
     });
+    $('#btn-print-browser-dash')?.addEventListener('click', () => window.print());
 
     // Lobby
     $('#btn-toggle-qr')?.addEventListener('click', () => $('#lobby-qr-area')?.classList.toggle('hidden'));
@@ -3225,6 +3227,17 @@ function bindEvents() {
     $('#print-class-select')?.addEventListener('change', e => {
         appState.printClassId = e.target.value;
         renderPrintCardsStandalone(e.target.value);
+    });
+    // In TẤT CẢ thẻ một lần
+    $('#btn-print-all-class')?.addEventListener('click', async () => {
+        const cls = DataStore.getClass(appState.printClassId);
+        if (!cls?.students?.length) { showToast('Không có học sinh để xuất'); return; }
+        showToast(`Đang xuất ${cls.students.length} thẻ PDF... vui lòng chờ`);
+        for (const st of cls.students) {
+            await downloadCardPdf(cls.id, st.id);
+            await new Promise(r => setTimeout(r, 250));
+        }
+        showToast(`✅ Đã xuất ${cls.students.length} thẻ PDF!`, 3000);
     });
 
     // Delegate print-card-pdf trên dashboard
