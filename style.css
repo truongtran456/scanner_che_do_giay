@@ -1744,3 +1744,289 @@ body { font-family: var(--font); color: var(--text-dark); background: var(--bg-a
 @keyframes popIn { 0%{transform:scale(.6);opacity:0} 70%{transform:scale(1.08)} 100%{transform:scale(1);opacity:1} }
 @keyframes spin { to{transform:rotate(360deg)} }
 @keyframes podiumRise { from{opacity:0;transform:translateY(40px) scale(.8)} to{opacity:1;transform:translateY(0) scale(1)} }
+
+/* ===== READABILITY OVERRIDES — text to, rõ, dễ nhìn trên nền sáng ===== */
+
+/* Touch mode: title + hint + các text trên nền ảnh sáng */
+.touch-pick-title {
+    font-size: 2rem !important;
+    color: #1a0a4e !important;
+    text-shadow: 0 2px 0 rgba(255,255,255,0.8), 0 0 20px rgba(255,255,255,0.6) !important;
+    -webkit-text-stroke: 0 !important;
+}
+.touch-select-hint {
+    font-size: 1rem !important;
+    color: #3b0764 !important;
+    font-weight: 700 !important;
+    background: rgba(255,255,255,0.75);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    backdrop-filter: blur(4px);
+    text-shadow: none !important;
+}
+.touch-back-btn {
+    background: rgba(76,29,149,0.85) !important;
+    border: 2px solid rgba(255,208,96,0.5) !important;
+    color: #fff !important;
+    font-size: 0.88rem !important;
+    font-weight: 800 !important;
+    padding: 0.4rem 1rem !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+/* Nút học sinh trong grid — nền trắng đậm, chữ tím đậm */
+.touch-student-btn {
+    background: rgba(255,255,255,0.92) !important;
+    border: 2px solid rgba(124,58,237,0.4) !important;
+    color: #3b0764 !important;
+    font-size: 0.95rem !important;
+    font-weight: 800 !important;
+    box-shadow: 0 3px 0 rgba(124,58,237,0.3), 0 4px 12px rgba(0,0,0,0.12);
+    text-shadow: none !important;
+}
+.touch-student-btn:hover {
+    background: rgba(243,232,255,0.98) !important;
+    border-color: var(--purple) !important;
+    transform: translateY(-2px) !important;
+}
+.touch-student-btn.queued {
+    background: linear-gradient(135deg,#fde68a,#f59e0b) !important;
+    border-color: #b45309 !important;
+    color: #78350f !important;
+    box-shadow: 0 3px 0 #92400e !important;
+}
+
+/* Queue preview chips rõ hơn */
+.queue-chip {
+    background: rgba(76,29,149,0.85) !important;
+    border: 1.5px solid rgba(255,208,96,0.6) !important;
+    color: #ffd060 !important;
+    font-size: 0.88rem !important;
+    font-weight: 800 !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Lobby: text trên nền ảnh sáng */
+.lobby-welcome-title {
+    font-size: clamp(1.8rem,4vw,2.8rem) !important;
+    color: #fff !important;
+    text-shadow: 0 3px 0 rgba(76,29,149,0.9), 0 0 30px rgba(76,29,149,0.7), 0 1px 0 rgba(0,0,0,0.5) !important;
+    -webkit-text-stroke: 1px rgba(76,29,149,0.4) !important;
+}
+.lobby-desc {
+    color: #fff !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6), 0 1px 0 rgba(0,0,0,0.4) !important;
+    background: rgba(0,0,0,0.25);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    backdrop-filter: blur(4px);
+}
+.lobby-room-card {
+    background: rgba(76,29,149,0.82) !important;
+    backdrop-filter: blur(16px) !important;
+    border: 2px solid rgba(255,208,96,0.5) !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35) !important;
+}
+.lobby-room-label {
+    font-size: 0.82rem !important;
+    color: #fde68a !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.18em !important;
+}
+.lobby-room-code {
+    font-size: clamp(2.8rem,8vw,4rem) !important;
+    color: #fff !important;
+    font-weight: 900 !important;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.4), 0 0 20px rgba(255,208,96,0.4) !important;
+    letter-spacing: 0.2em !important;
+}
+.lobby-room-meta {
+    color: rgba(255,255,255,0.95) !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+}
+.lobby-students-panel {
+    background: rgba(76,29,149,0.75) !important;
+    border: 2px solid rgba(255,208,96,0.3) !important;
+}
+.lobby-students-title {
+    color: rgba(255,255,255,0.8) !important;
+    font-size: 0.8rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.15em !important;
+}
+.lobby-chip {
+    background: rgba(255,255,255,0.18) !important;
+    border: 1.5px solid rgba(255,255,255,0.4) !important;
+    color: #fff !important;
+    font-size: 0.88rem !important;
+    font-weight: 700 !important;
+}
+.lobby-chip.online {
+    background: rgba(5,150,105,0.5) !important;
+    border-color: rgba(52,211,153,0.6) !important;
+    color: #a7f3d0 !important;
+}
+.lobby-waiting-hint {
+    color: rgba(255,255,255,0.8) !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    background: rgba(0,0,0,0.2);
+    padding: 0.4rem 0.8rem;
+    border-radius: 50px;
+}
+.lobby-qr-toggle-btn {
+    font-size: 0.9rem !important;
+    padding: 0.6rem 1.4rem !important;
+    font-weight: 800 !important;
+    background: rgba(255,208,96,0.25) !important;
+    border: 2px solid rgba(255,208,96,0.6) !important;
+    color: #fde68a !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* RCV header — text to rõ hơn */
+.rcv-app-name { font-size: 1.15rem !important; font-weight: 900 !important; }
+.rcv-mode-badge { font-size: 0.72rem !important; font-weight: 900 !important; }
+.rcv-pill { font-size: 0.8rem !important; font-weight: 800 !important; padding: 0.25rem 0.75rem !important; }
+.rcv-header-btn { font-size: 0.82rem !important; font-weight: 800 !important; padding: 0.4rem 0.9rem !important; }
+
+/* Presenter status bar */
+.pres-status-pill { font-size: 0.8rem !important; font-weight: 900 !important; padding: 0.25rem 0.9rem !important; }
+#pres-submitted-count, #go-submitted-count,
+#pres-pct-label, #go-pct-label { font-size: 0.85rem !important; color: rgba(255,255,255,0.9) !important; font-weight: 700 !important; }
+
+/* Presenter question & answers */
+.pres-question-card {
+    background: rgba(76,29,149,0.82) !important;
+    backdrop-filter: blur(16px) !important;
+    border: 2px solid rgba(255,208,96,0.4) !important;
+}
+.pres-question-text {
+    color: #fff !important;
+    font-size: 1.5rem !important;
+    font-weight: 800 !important;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4) !important;
+    line-height: 1.5 !important;
+}
+.pres-ans-btn { font-size: 1.05rem !important; font-weight: 900 !important; padding: 1rem 1.3rem !important; }
+.pres-ans-badge { font-size: 1.05rem !important; font-weight: 900 !important; }
+.pres-ans-text { font-size: 1rem !important; }
+
+/* Online game question card */
+.go-question-card {
+    background: rgba(76,29,149,0.82) !important;
+    backdrop-filter: blur(16px) !important;
+    border: 2px solid rgba(255,208,96,0.4) !important;
+}
+.go-question-text {
+    color: #fff !important;
+    font-size: clamp(1.1rem,2.5vw,1.6rem) !important;
+    font-weight: 800 !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4) !important;
+}
+.go-ans-btn { font-size: 1.05rem !important; font-weight: 900 !important; padding: 1rem 1.2rem !important; }
+.go-ans-badge { font-size: 1.05rem !important; font-weight: 900 !important; }
+
+/* Sidebar text to hơn */
+.sidebar-brand strong { font-size: 1rem !important; }
+.sidebar-item { font-size: 0.92rem !important; font-weight: 800 !important; }
+
+/* Admin header & card text */
+.admin-header h2 { font-size: 1.4rem !important; color: #3b0764 !important; }
+.class-card h3 { font-size: 1.1rem !important; color: #3b0764 !important; font-weight: 900 !important; }
+.class-card p { font-size: 0.9rem !important; }
+
+/* Dashboard text */
+.dash-hero-title { font-size: 1.5rem !important; }
+.wizard-title { font-size: 1.05rem !important; }
+.dash-qset-name { font-size: 1rem !important; }
+.dash-qset-meta { font-size: 0.85rem !important; }
+.dash-class-name { font-size: 0.9rem !important; }
+.dash-summary { font-size: 0.85rem !important; }
+.dash-summary.ready { font-size: 0.88rem !important; color: #059669 !important; font-weight: 800 !important; }
+.config-label-dash { font-size: 0.9rem !important; }
+.mode-card-dash strong { font-size: 0.92rem !important; }
+.mode-card-dash span { font-size: 0.8rem !important; }
+
+/* Touch game answer text */
+.touch-ans-btn { font-size: 1.1rem !important; font-weight: 900 !important; }
+
+/* Touch result banner */
+.touch-result-banner { font-size: clamp(2.2rem,8vw,3.5rem) !important; font-weight: 900 !important; }
+.touch-result-banner.correct {
+    color: #fff !important;
+    text-shadow: 0 3px 0 #059669, 0 0 30px rgba(52,211,153,0.6) !important;
+}
+.touch-result-banner.wrong {
+    color: #fff !important;
+    text-shadow: 0 3px 0 #991b1b, 0 0 20px rgba(248,113,113,0.5) !important;
+}
+.touch-correct-ans {
+    background: rgba(5,150,105,0.4) !important;
+    border: 2px solid rgba(52,211,153,0.6) !important;
+    color: #fff !important;
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+    padding: 0.6rem 1.2rem !important;
+    border-radius: 50px !important;
+    box-shadow: 0 3px 0 rgba(5,150,105,0.5);
+}
+
+/* Ranking text */
+.ranking-title { -webkit-text-stroke: 1.5px rgba(76,29,149,0.6) !important; }
+.rank-cheer { font-size: 1.1rem !important; font-weight: 800 !important; }
+.rank-table th { font-size: 0.88rem !important; }
+.rank-table td { font-size: 0.92rem !important; }
+.podium-name { font-size: 1rem !important; font-weight: 900 !important; }
+.podium-pct { font-size: 1.2rem !important; }
+
+/* Duel mode text */
+.duel-q-text { font-size: clamp(0.9rem,1.8vw,1.1rem) !important; color: #fff !important; font-weight: 800 !important; text-shadow: 0 2px 4px rgba(0,0,0,0.4) !important; }
+.duel-q-box {
+    background: rgba(76,29,149,0.82) !important;
+    border: 2px solid rgba(255,208,96,0.4) !important;
+}
+.duel-team-panel.duel-a { background: rgba(185,28,28,0.5) !important; }
+.duel-team-panel.duel-b { background: rgba(29,78,216,0.5) !important; }
+.duel-a-hdr .duel-team-name { font-size: 1rem !important; font-weight: 900 !important; color: #fca5a5 !important; }
+.duel-b-hdr .duel-team-name { font-size: 1rem !important; font-weight: 900 !important; color: #93c5fd !important; }
+.duel-team-score { font-size: 1.8rem !important; font-weight: 900 !important; }
+.duel-status { font-size: 0.82rem !important; color: rgba(255,255,255,0.85) !important; font-weight: 700 !important; }
+.duel-score-banner {
+    background: rgba(76,29,149,0.9) !important;
+    border-bottom: 3px solid rgba(255,208,96,0.5) !important;
+}
+.duel-score-team { font-size: 1.15rem !important; font-weight: 900 !important; }
+.duel-ans-btn { font-size: 0.92rem !important; font-weight: 900 !important; }
+
+/* Splash text to rõ */
+.splash-title {
+    font-size: clamp(2.2rem,6vw,3.8rem) !important;
+    color: #fff !important;
+    text-shadow: 0 4px 0 rgba(76,29,149,0.8), 0 0 40px rgba(255,208,96,0.6) !important;
+    -webkit-text-stroke: 2px rgba(76,29,149,0.4) !important;
+}
+.splash-sub { font-size: 1.15rem !important; font-weight: 700 !important; }
+.splash-content {
+    background: rgba(76,29,149,0.65) !important;
+    border: 2px solid rgba(255,208,96,0.5) !important;
+}
+
+/* Form text rõ hơn */
+.form-group label { font-size: 0.95rem !important; color: #3b0764 !important; }
+.form-input, .form-textarea { font-size: 1rem !important; }
+
+/* Modal text */
+.modal-box h3 { font-size: 1.2rem !important; color: #3b0764 !important; }
+.modal-box p { font-size: 0.95rem !important; }
+
+/* QSet item text */
+.dash-qset-empty { font-size: 0.95rem !important; }
+
+/* Score banner in online game */
+.pres-status-bar { background: rgba(76,29,149,0.88) !important; }
+
+/* Disconnect banner */
+.disconnect-banner { font-size: 0.9rem !important; font-weight: 700 !important; }
