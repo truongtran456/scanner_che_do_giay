@@ -1170,7 +1170,7 @@ function showPaperLobby(session) {
     $('#lobby-joined-count').textContent = '👥 ' + session.students.length + ' Thí sinh';
     $('#lobby-mode-info').textContent = 'Quét thẻ';
     $('#lobby-waiting-hint').classList.remove('hidden');
-    $('#lobby-waiting-hint').textContent = 'Học sinh giơ phiếu A/B/C/D, Thầy/Cô dùng camera điện thoại hoặc laptop để quét câu trả lời!';
+    $('#lobby-waiting-hint').textContent = 'Thầy/Cô quét mã QR dưới đây để mở camera. Camera sẽ quét thẻ học sinh giơ lên!';
 
     const scannerUrl = RCVConfig.getScannerJoinUrl(session.id);
     $('#lobby-join-link').value = scannerUrl;
@@ -1178,7 +1178,7 @@ function showPaperLobby(session) {
     renderLobbyStudents(session);
 
     const desc = $('#lobby-desc');
-    if (desc) desc.textContent = `Học sinh giờ thẻ trắc nghiệm xoay theo 4 hướng A / B / C / D. Thầy cô dùng camera điện thoại hoặc laptop để quét câu trả lời!`;
+    if (desc) desc.textContent = 'Thầy/Cô quét QR bên dưới để mở camera scanner trên điện thoại. Camera đó sẽ quét thẻ giấy học sinh giơ lên theo hướng A/B/C/D.';
 
     renderLobbyQr(scannerUrl);
     navigateFull('lobby');
@@ -1218,10 +1218,15 @@ function renderLobbyQr(url) {
     box.innerHTML = '';
     if (!url) return;
     const img = document.createElement('img');
-    img.width = 160; img.height = 160;
+    img.width = 180; img.height = 180;
     img.alt = 'QR Code';
-    img.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(url)}`;
+    img.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(url)}`;
     box.appendChild(img);
+    // Auto-show QR area ngay không cần bấm nút
+    $('#lobby-qr-area')?.classList.remove('hidden');
+    // Đổi text nút
+    const toggleBtn = $('#btn-toggle-qr');
+    if (toggleBtn) toggleBtn.textContent = '⠿ Ẩn mã QR / link';
 }
 
 function renderLobbyStudents(session) {
