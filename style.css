@@ -2030,3 +2030,258 @@ body { font-family: var(--font); color: var(--text-dark); background: var(--bg-a
 
 /* Disconnect banner */
 .disconnect-banner { font-size: 0.9rem !important; font-weight: 700 !important; }
+
+/* ===== TOUCH SETUP — tất cả màn setup trước khi chơi đều có nền tối rõ ===== */
+
+/* Wrapper toàn bộ touch-pick-student — overlay tối */
+.touch-pick-student {
+    background: rgba(10,2,30,0.55) !important;
+    backdrop-filter: blur(2px) !important;
+}
+
+/* Title chia 2 đội + lần lượt */
+.touch-pick-title {
+    font-size: 1.9rem !important;
+    color: #fff !important;
+    text-shadow: 0 3px 0 rgba(76,29,149,0.9), 0 1px 8px rgba(0,0,0,0.7) !important;
+    -webkit-text-stroke: 1px rgba(76,29,149,0.5) !important;
+    background: none !important;
+}
+
+/* Back button */
+.touch-back-btn {
+    background: rgba(76,29,149,0.9) !important;
+    border: 2px solid rgba(255,208,96,0.6) !important;
+    color: #fde68a !important;
+    font-weight: 900 !important;
+    font-size: 0.9rem !important;
+    padding: 0.45rem 1.1rem !important;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.3), 0 4px 12px rgba(76,29,149,0.4) !important;
+}
+
+/* Hint text */
+.touch-select-hint {
+    background: rgba(76,29,149,0.85) !important;
+    color: #fde68a !important;
+    font-size: 0.95rem !important;
+    font-weight: 800 !important;
+    padding: 0.45rem 1.2rem !important;
+    border-radius: 50px !important;
+    border: 1.5px solid rgba(255,208,96,0.4) !important;
+    text-shadow: none !important;
+    backdrop-filter: blur(4px) !important;
+}
+
+/* Học sinh buttons — nền trắng đậm, chữ tím đậm */
+.touch-student-btn {
+    background: rgba(255,255,255,0.95) !important;
+    border: 2.5px solid rgba(124,58,237,0.5) !important;
+    color: #3b0764 !important;
+    font-size: 0.95rem !important;
+    font-weight: 900 !important;
+    box-shadow: 0 3px 0 rgba(76,29,149,0.4), 0 4px 10px rgba(0,0,0,0.15) !important;
+    text-shadow: none !important;
+}
+.touch-student-btn:hover {
+    background: rgba(243,232,255,1) !important;
+    border-color: var(--purple) !important;
+    box-shadow: 0 4px 0 rgba(76,29,149,0.6), 0 6px 16px rgba(76,29,149,0.25) !important;
+}
+.touch-student-btn.queued {
+    background: linear-gradient(180deg,#fde68a,#f59e0b) !important;
+    border-color: #b45309 !important;
+    color: #78350f !important;
+    box-shadow: 0 3px 0 #92400e !important;
+}
+.touch-student-btn.in-team {
+    background: rgba(255,255,255,0.3) !important;
+    border-color: rgba(255,255,255,0.3) !important;
+    color: rgba(255,255,255,0.5) !important;
+    box-shadow: none !important;
+}
+
+/* Queue preview chips */
+.touch-queue-preview {
+    background: rgba(76,29,149,0.7);
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255,208,96,0.3);
+}
+.queue-chip {
+    background: rgba(76,29,149,0.9) !important;
+    border: 1.5px solid rgba(255,208,96,0.6) !important;
+    color: #fde68a !important;
+    font-size: 0.88rem !important;
+    font-weight: 900 !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25) !important;
+}
+
+/* Nút start + clear */
+.touch-start-row .btn-secondary {
+    background: rgba(255,255,255,0.92) !important;
+    color: #3b0764 !important;
+    border: 2.5px solid rgba(124,58,237,0.4) !important;
+    font-weight: 900 !important;
+    box-shadow: 0 3px 0 rgba(76,29,149,0.3) !important;
+}
+
+/* ===== TEAM SETUP (chia 2 đội) ===== */
+
+/* Team setup layout wrap — nền tối frosted */
+.team-setup-wrap {
+    background: rgba(10,2,30,0.6) !important;
+    backdrop-filter: blur(8px) !important;
+    border-radius: 20px !important;
+    padding: 1rem !important;
+    border: 1.5px solid rgba(255,255,255,0.15) !important;
+    width: 100% !important;
+    max-width: 760px !important;
+}
+
+/* Cột đội A + đội B */
+.team-col {
+    background: rgba(76,29,149,0.75) !important;
+    border: 2px solid rgba(255,208,96,0.3) !important;
+    border-radius: 16px !important;
+}
+.team-col .team-header {
+    font-size: 1rem !important;
+    font-weight: 900 !important;
+    padding-bottom: 0.5rem !important;
+    border-bottom: 2px solid rgba(255,255,255,0.15) !important;
+    margin-bottom: 0.5rem !important;
+}
+.team-a-hdr {
+    color: #fca5a5 !important;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4) !important;
+}
+.team-b-hdr {
+    color: #93c5fd !important;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4) !important;
+}
+.team-member {
+    color: #fff !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    background: rgba(255,255,255,0.1) !important;
+    border-radius: 50px !important;
+    padding: 0.25rem 0.6rem !important;
+    margin-bottom: 0.3rem !important;
+}
+.team-remove-btn {
+    color: rgba(255,255,255,0.7) !important;
+    font-size: 0.8rem !important;
+}
+.team-empty {
+    color: rgba(255,255,255,0.5) !important;
+    font-size: 0.85rem !important;
+    font-style: italic !important;
+}
+
+/* Cột giữa pool học sinh */
+.team-center-col {
+    background: rgba(10,2,40,0.65) !important;
+    border: 1.5px solid rgba(255,255,255,0.12) !important;
+    border-radius: 16px !important;
+}
+.team-pool-title {
+    color: #fde68a !important;
+    font-size: 0.85rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.08em !important;
+    text-align: center !important;
+    padding: 0.3rem 0 0.5rem !important;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4) !important;
+}
+
+/* Pool student rows */
+.team-pool-student {
+    background: rgba(255,255,255,0.12) !important;
+    border-radius: 50px !important;
+    padding: 0.35rem 0.6rem !important;
+}
+.team-pool-name {
+    color: #fff !important;
+    font-weight: 700 !important;
+    font-size: 0.88rem !important;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4) !important;
+}
+.team-pool-name.assigned-A {
+    color: #fca5a5 !important;
+    font-weight: 900 !important;
+}
+.team-pool-name.assigned-B {
+    color: #93c5fd !important;
+    font-weight: 900 !important;
+}
+
+/* Assign buttons */
+.team-assign-btn.btn-a {
+    background: rgba(220,38,38,0.7) !important;
+    color: #fff !important;
+    border: 2px solid rgba(248,113,113,0.6) !important;
+    box-shadow: 0 2px 0 #991b1b !important;
+}
+.team-assign-btn.btn-a:hover {
+    background: rgba(220,38,38,0.95) !important;
+}
+.team-assign-btn.btn-b {
+    background: rgba(37,99,235,0.7) !important;
+    color: #fff !important;
+    border: 2px solid rgba(96,165,250,0.6) !important;
+    box-shadow: 0 2px 0 #1e40af !important;
+}
+.team-assign-btn.btn-b:hover {
+    background: rgba(37,99,235,0.95) !important;
+}
+.team-remove-assign {
+    background: rgba(220,38,38,0.4) !important;
+    color: #fca5a5 !important;
+    border: 1px solid rgba(248,113,113,0.4) !important;
+}
+
+/* Duel qset option text */
+.duel-qset-option { background: rgba(255,255,255,0.08); border-radius: 50px; padding: 0.4rem 0.8rem !important; }
+.duel-qset-label { color: #fde68a !important; font-size: 0.88rem !important; font-weight: 800 !important; }
+
+/* Mode select screen */
+.touch-mode-btn {
+    background: rgba(76,29,149,0.85) !important;
+    border: 2.5px solid rgba(255,208,96,0.4) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.3), 0 6px 16px rgba(76,29,149,0.4) !important;
+}
+.touch-mode-btn:hover {
+    background: rgba(109,40,217,0.92) !important;
+    border-color: rgba(255,208,96,0.7) !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.3), 0 8px 20px rgba(76,29,149,0.5) !important;
+}
+.touch-mode-btn .touch-mode-icon { font-size: 2rem !important; }
+.touch-mode-btn strong { color: #fde68a !important; font-size: 1rem !important; }
+.touch-mode-btn span { color: rgba(255,255,255,0.85) !important; font-size: 0.82rem !important; }
+
+/* Result area */
+.touch-result-area {
+    background: rgba(10,2,30,0.5) !important;
+    backdrop-filter: blur(4px) !important;
+}
+
+/* Score bar in touch game */
+.touch-score-bar {
+    background: rgba(76,29,149,0.9) !important;
+    border-bottom: 3px solid rgba(255,208,96,0.4) !important;
+}
+.touch-team-score { font-size: 1rem !important; font-weight: 900 !important; }
+.touch-team-score.team-a { color: #fca5a5 !important; }
+.touch-team-score.team-b { color: #93c5fd !important; }
+
+/* Game area backdrop */
+.touch-game-area {
+    background: rgba(10,2,30,0.4) !important;
+    backdrop-filter: blur(2px) !important;
+}
+.go-question-wrap {
+    background: rgba(10,2,30,0.35) !important;
+    backdrop-filter: blur(2px) !important;
+}
